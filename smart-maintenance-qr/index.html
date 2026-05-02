@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Maintenance QR - ENAP Oued-Smar Industrie 4.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon">🚀</div>
+        <div class="logo-text">
+          <h1>ENAP Oued-Smar - Industrie 4.0</h1>
+          <p>Hackathon AEC 2026</p>
+        </div>
+      </a>
+      <nav>
+        <a href="../index.html">Accueil</a>
+        <a href="../problemes-solutions.html">Problèmes & Solutions</a>
+        <a href="../solutions-appliquees.html">Solutions Mises en Œuvre</a>
+      </nav>
+    </div>
+  </header>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Industry 4.0 Maintenance</p>
+        <h1>Maintenance preventive par QR code, sans papier.</h1>
+        <p class="hero-text">
+          Une web app simple pour scanner une machine, lancer un controle mobile,
+          remonter une anomalie en temps reel et suivre l'historique sans PMP papier.
+        </p>
+        <div class="hero-actions">
+          <button class="primary-btn" data-route="form">Nouveau controle</button>
+          <button class="secondary-btn" data-route="dashboard">Vue superviseur</button>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="metric-card">
+          <span>Machines actives</span>
+          <strong id="machinesCount">0</strong>
+        </div>
+        <div class="metric-card">
+          <span>Anomalies ouvertes</span>
+          <strong id="openAlertsCount">0</strong>
+        </div>
+        <div class="metric-card">
+          <span>Controles ce mois</span>
+          <strong id="inspectionsCount">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <button class="nav-btn active" data-route="dashboard">Dashboard</button>
+        <button class="nav-btn" data-route="machines">Machines</button>
+        <button class="nav-btn" data-route="form">Controle QR</button>
+        <button class="nav-btn" data-route="history">Historique</button>
+        <button class="nav-btn" data-route="alerts">Alertes</button>
+      </aside>
+
+      <section class="content">
+        <div class="route active" id="route-dashboard">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">Vision terrain</p>
+              <h2>Vue superviseur</h2>
+            </div>
+            <button class="secondary-btn" id="seedDemoData">Charger des donnees demo</button>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel wide-panel">
+              <div class="panel-head">
+                <h3>Machines prioritaires</h3>
+                <span>Pieces / anomalies / checks a venir</span>
+              </div>
+              <div id="priorityMachines" class="stack-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Checks planifies</h3>
+                <span>Selon la frequence PMP</span>
+              </div>
+              <div id="scheduledChecks" class="stack-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Alertes instantanees</h3>
+                <span>Actions a escalader</span>
+              </div>
+              <div id="liveAlerts" class="stack-list"></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="route" id="route-machines">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">Parc machine</p>
+              <h2>Machines et liens QR</h2>
+            </div>
+            <button class="primary-btn" id="addMachineBtn">Ajouter une machine</button>
+          </div>
+
+          <form class="panel form-card hidden" id="machineForm">
+            <div class="form-grid">
+              <label>
+                <span>ID machine</span>
+                <input type="text" id="machineId" placeholder="EXTR-2001" required>
+              </label>
+              <label>
+                <span>Nom</span>
+                <input type="text" id="machineName" placeholder="Extrudeuse ligne A" required>
+              </label>
+              <label>
+                <span>Zone</span>
+                <input type="text" id="machineZone" placeholder="Atelier A" required>
+              </label>
+              <label>
+                <span>Frequence</span>
+                <select id="machineFrequency" required>
+                  <option value="Mensuel">Mensuel</option>
+                  <option value="Trimestriel">Trimestriel</option>
+                  <option value="Semestriel">Semestriel</option>
+                  <option value="Annuel">Annuel</option>
+                </select>
+              </label>
+            </div>
+            <div class="inline-actions">
+              <button type="submit" class="primary-btn">Enregistrer</button>
+              <button type="button" class="secondary-btn" id="cancelMachineBtn">Annuler</button>
+            </div>
+          </form>
+
+          <div id="machinesGrid" class="cards-grid"></div>
+        </div>
+
+        <div class="route" id="route-form">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">Flux operateur</p>
+              <h2>Controle via QR</h2>
+            </div>
+          </div>
+
+          <form class="panel inspection-form" id="inspectionForm">
+            <div class="form-grid">
+              <label>
+                <span>Machine</span>
+                <select id="inspectionMachine" required></select>
+              </label>
+              <label>
+                <span>Ingenieur</span>
+                <input type="text" id="inspectionEngineer" placeholder="Nom du technicien" required>
+              </label>
+              <label>
+                <span>Date</span>
+                <input type="datetime-local" id="inspectionDate" required>
+              </label>
+              <label>
+                <span>Etat general</span>
+                <select id="inspectionStatus" required>
+                  <option value="Bon">Bon</option>
+                  <option value="Sous surveillance">Sous surveillance</option>
+                  <option value="Critique">Critique</option>
+                </select>
+              </label>
+              <label>
+                <span>Temperature (deg C)</span>
+                <input type="number" id="inspectionTemperature" step="0.1" placeholder="45.2">
+              </label>
+              <label>
+                <span>Pression (bar)</span>
+                <input type="number" id="inspectionPressure" step="0.1" placeholder="6.8">
+              </label>
+              <label>
+                <span>Anomalie detectee</span>
+                <select id="inspectionAnomaly" required>
+                  <option value="Non">Non</option>
+                  <option value="Oui">Oui</option>
+                </select>
+              </label>
+              <label>
+                <span>Besoin de piece</span>
+                <select id="inspectionPartNeeded" required>
+                  <option value="Non">Non</option>
+                  <option value="Oui">Oui</option>
+                </select>
+              </label>
+              <label class="full-span">
+                <span>Piece suggeree / reference</span>
+                <input type="text" id="inspectionPartReference" placeholder="Roulement 6205 / joint / filtre...">
+              </label>
+              <label class="full-span">
+                <span>Photo (URL ou nom de fichier)</span>
+                <input type="text" id="inspectionPhoto" placeholder="photo-defaut-press-01.jpg">
+              </label>
+              <label class="full-span">
+                <span>Commentaire</span>
+                <textarea id="inspectionComment" rows="5" placeholder="Resume du check, symptomes, action immediate..."></textarea>
+              </label>
+            </div>
+            <div class="inline-actions">
+              <button type="submit" class="primary-btn">Soumettre le controle</button>
+              <button type="button" class="secondary-btn" id="loadQrExampleBtn">Simuler un scan QR</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="route" id="route-history">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">Traceabilite</p>
+              <h2>Historique des controles</h2>
+            </div>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+
+        <div class="route" id="route-alerts">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">Escalade</p>
+              <h2>Alertes et demandes de pieces</h2>
+            </div>
+          </div>
+          <div id="alertsList" class="history-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="emptyStateTemplate">
+    <div class="empty-state">
+      <h3>Aucune donnee pour le moment</h3>
+      <p>Charge les donnees demo ou commence par enregistrer une machine.</p>
+    </div>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
