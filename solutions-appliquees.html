@@ -1,0 +1,263 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions Mises en Œuvre - ENAP Oued-Smar Industrie 4.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f3eee8; }
+        .gradient-bg { background: linear-gradient(135deg, #5d7c69 0%, #4a6657 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(93,124,105,0.15); }
+        .nav-active { color: #e6f0e9 !important; border-bottom: 3px solid #e6f0e9; }
+        .theme-accent { background-color: #5d7c69; color: #ffffff; }
+        .theme-accent-light { background-color: #8aa896; }
+        .theme-cream { background-color: #f3eee8; }
+        .theme-cream-dark { background-color: #e8e0d6; }
+    </style>
+</head>
+<body class="bg-[#f3eee8] text-[#3d4f45]">
+    <header class="gradient-bg text-white py-6 px-6 sticky top-0 z-50 shadow-xl">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <a href="index.html" class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center text-xl font-bold">🚀</div>
+                        <div>
+                            <h1 class="text-xl font-bold">ENAP Oued-Smar - Industrie 4.0</h1>
+                            <p class="text-xs text-emerald-300">Hackathon AEC 2026</p>
+                        </div>
+                    </a>
+                </div>
+                <nav class="hidden md:flex items-center gap-6">
+                    <a href="index.html" class="text-sm text-emerald-200 hover:text-white transition">Accueil</a>
+                    <a href="problemes-solutions.html" class="text-sm text-emerald-200 hover:text-white transition">Problèmes & Solutions</a>
+                    <a href="solutions-appliquees.html" class="text-sm text-emerald-200 hover:text-white transition nav-active">Solutions Mises en Œuvre</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        <h2 class="text-3xl font-bold text-[#3d4f45] mb-4 flex items-center gap-3">
+            <span class="w-10 h-10 bg-[#5d7c69] text-white rounded-xl flex items-center justify-center text-xl">✅</span>
+            Solutions Mises en Œuvre
+        </h2>
+        <p class="text-[#5d7c69] mb-10">Voici les solutions que nous avons déjà développées et mises en œuvre dans le cadre de nos recherches et travaux pour ENAP Oued-Smar.</p>
+
+        <div class="space-y-8">
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-[#e8e0d6]">
+                <div class="flex items-start gap-6 mb-6">
+                    <div class="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-[#5d7c69] to-[#8aa896] rounded-2xl flex items-center justify-center text-4xl">🎮</div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-3">
+                            <h3 class="text-2xl font-bold text-[#3d4f45]">Simulations Complètes du Processus</h3>
+                            <span class="px-3 py-1 bg-[#5d7c69] text-white text-xs font-semibold rounded-full">STATUT: ✅ DÉPLOYÉ</span>
+                        </div>
+                        
+                        <p class="text-[#5d7c69]">Deux simulations complètes développées simultanément pour analyser et optimiser le flux de production d'ENAP Oued-Smar.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-6 bg-[#f3eee8] rounded-xl border border-[#e8e0d6]">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-[#5d7c69] text-white rounded-xl flex items-center justify-center text-xl">🔄</div>
+                            <h4 class="text-lg font-bold text-[#3d4f45]">Simulation du Flux de Production</h4>
+                        </div>
+                        <p class="text-sm text-[#5d7c69] mb-4">Modélisation complète du flux avec AnyLogic pour identifier les bottlenecks et optimiser le processus.</p>
+                        
+                        <div class="grid grid-cols-3 gap-2 mb-4">
+                            <div class="p-3 bg-white rounded-lg text-center">
+                                <div class="text-lg font-bold text-[#5d7c69]">AnyLogic</div>
+                            </div>
+                            <div class="p-3 bg-white rounded-lg text-center">
+                                <div class="text-lg font-bold text-[#5d7c69]">Process</div>
+                            </div>
+                            <div class="p-3 bg-white rounded-lg text-center">
+                                <div class="text-lg font-bold text-[#5d7c69]">Optimisation</div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-white rounded-lg">
+                            <h5 class="text-sm font-semibold text-[#3d4f45] mb-2">Résultats</h5>
+                            <ul class="text-xs text-[#5d7c69] space-y-1">
+                                <li>• Zone de pesage (phase 3)</li>
+                                <li>• Broyage et mélange</li>
+                                <li>• Conditionnement final</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-[#f3eee8] rounded-xl border border-[#e8e0d6]">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-[#8aa896] text-white rounded-xl flex items-center justify-center text-xl">📦</div>
+                            <h4 class="text-lg font-bold text-[#3d4f45]">Simulation de Traçabilité Lot</h4>
+                        </div>
+                        <p class="text-sm text-[#5d7c69] mb-4">Simulation interactive de traçabilité bout-en-bout avec QR Code dynamique et contrôle qualité par étape.</p>
+                        
+                        <div class="grid grid-cols-3 gap-2 mb-4">
+                            <div class="p-3 bg-white rounded-lg text-center">
+                                <div class="text-lg font-bold text-[#5d7c69]">QR Code</div>
+                            </div>
+                            <div class="p-3 bg-white rounded-lg text-center">
+                                <div class="text-lg font-bold text-[#5d7c69]">CQ</div>
+                            </div>
+                            <div class="p-3 bg-white rounded-lg text-center">
+                                <div class="text-lg font-bold text-[#5d7c69]">Historique</div>
+                            </div>
+                        </div>
+
+                        <a href="08-traceabilite-demo.html" class="inline-flex items-center justify-center w-full gap-2 px-4 py-3 bg-gradient-to-r from-[#5d7c69] to-[#4a6657] text-white font-semibold rounded-lg hover:from-[#4a6657] hover:to-[#3d4f45] transition transform hover:scale-105 shadow-lg">
+                            <span>🔗</span>
+                            Accéder à la Simulation
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-[#e8e0d6]">
+                <div class="flex items-start gap-6">
+                    <div class="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-[#5d7c69] to-[#4a6657] rounded-2xl flex items-center justify-center text-4xl">🔌</div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-3">
+                            <h3 class="text-2xl font-bold text-[#3d4f45]">Prototype d'Interconnexion</h3>
+                            <span class="px-3 py-1 bg-[#8aa896] text-white text-xs font-semibold rounded-full">STATUT: 📋 CONÇU</span>
+                        </div>
+                        
+                        <p class="text-[#5d7c69] mb-6">Architecture complète d'interconnexion des ateliers avec migration Profibus → Profinet, gateways unifiés et supervision centrale.</p>
+                        
+                        <div class="mb-6">
+                            <img src="interconnexion-prototype.jpg" alt="Prototype d'Interconnexion" class="w-full rounded-xl border border-[#e8e0d6] shadow-md">
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-4 mb-6">
+                            <div class="p-4 bg-[#f3eee8] rounded-xl border border-[#e8e0d6]">
+                                <div class="text-3xl font-bold text-[#5d7c69] mb-1">Profinet</div>
+                                <p class="text-xs text-[#3d4f45]">Réseau moderne industriel</p>
+                            </div>
+                            <div class="p-4 bg-[#f3eee8] rounded-xl border border-[#e8e0d6]">
+                                <div class="text-3xl font-bold text-[#5d7c69] mb-1">Gateways</div>
+                                <p class="text-xs text-[#3d4f45]">Passerelles Profibus → Profinet</p>
+                            </div>
+                            <div class="p-4 bg-[#f3eee8] rounded-xl border border-[#e8e0d6]">
+                                <div class="text-3xl font-bold text-[#5d7c69] mb-1">Supervision</div>
+                                <p class="text-xs text-[#3d4f45]">SCADA connectés & Cloud</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 bg-gradient-to-r from-[#e8f0e9] to-[#dce8e1] rounded-xl border border-[#8aa896]">
+                            <h4 class="font-semibold text-[#3d4f45] mb-3 flex items-center gap-2">
+                                <span>📋</span>
+                                Description de la Solution
+                            </h4>
+                            <ul class="text-sm text-[#3d4f45] space-y-2">
+                                <li>• Migration progressive Profibus (obsolète) vers Profinet (moderne)</li>
+                                <li>• Utilisation de passerelles Siemens PN/PB Link pour connecter les PLC existants</li>
+                                <li>• Gateway unifié (Siemens IoT 2050) pour collecter toutes les données</li>
+                                <li>• Supervision centrale avec SCADA connectés</li>
+                                <li>• Envoi sécurisé des données vers le Cloud DJEZZY</li>
+                                <li>• Résolution de 3 problèmes majeurs: pas de données, ateliers en îlots, technologie obsolète</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-[#e8e0d6]">
+                <div class="flex items-start gap-6">
+                    <div class="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-[#8aa896] to-[#5d7c69] rounded-2xl flex items-center justify-center text-4xl">🔧</div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-3">
+                            <h3 class="text-2xl font-bold text-[#3d4f45]">Smart Maintenance QR</h3>
+                            <span class="px-3 py-1 bg-[#5d7c69] text-white text-xs font-semibold rounded-full">STATUT: ✅ DÉPLOYÉ</span>
+                        </div>
+                        
+                        <p class="text-[#5d7c69] mb-6">Application web pour remplacer les feuilles de maintenance préventive par un flux QR mobile-friendly. Contrôle des machines, historique et alertes en temps réel.</p>
+                        
+                        <div class="grid md:grid-cols-3 gap-4 mb-6">
+                            <div class="p-4 bg-[#f3eee8] rounded-xl border border-[#e8e0d6]">
+                                <div class="text-3xl font-bold text-[#5d7c69] mb-1">QR Code</div>
+                                <p class="text-xs text-[#3d4f45]">Par machine</p>
+                            </div>
+                            <div class="p-4 bg-[#f3eee8] rounded-xl border border-[#e8e0d6]">
+                                <div class="text-3xl font-bold text-[#5d7c69] mb-1">Historique</div>
+                                <p class="text-xs text-[#3d4f45]">Contrôles horodatés</p>
+                            </div>
+                            <div class="p-4 bg-[#f3eee8] rounded-xl border border-[#e8e0d6]">
+                                <div class="text-3xl font-bold text-[#5d7c69] mb-1">Alertes</div>
+                                <p class="text-xs text-[#3d4f45]">Anomalies & pièces</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 bg-gradient-to-r from-[#e8f0e9] to-[#dce8e1] rounded-xl border border-[#8aa896] mb-6">
+                            <h4 class="font-semibold text-[#3d4f45] mb-3 flex items-center gap-2">
+                                <span>📋</span>
+                                Fonctionnalités
+                            </h4>
+                            <ul class="text-sm text-[#3d4f45] space-y-2">
+                                <li>• Liste des machines avec ID, zone et fréquence PMP</li>
+                                <li>• Formulaire de contrôle pré-rempli via QR code</li>
+                                <li>• Historique horodaté des inspections</li>
+                                <li>• Vue alertes pour anomalies et demandes de pièces</li>
+                                <li>• Dashboard superviseur avec priorités</li>
+                                <li>• Stockage localStorage pour la demo</li>
+                            </ul>
+                        </div>
+
+                        <a href="smart-maintenance-qr/index.html" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#5d7c69] to-[#4a6657] text-white font-semibold rounded-lg hover:from-[#4a6657] hover:to-[#3d4f45] transition transform hover:scale-105 shadow-lg">
+                            <span>🔗</span>
+                            Accéder à l'Application
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="card-hover bg-white p-6 rounded-2xl shadow-lg border border-[#e8e0d6]">
+            <h3 class="text-xl font-bold text-[#3d4f45] mb-4 flex items-center gap-2">
+                <span class="text-2xl">📝</span>
+                Prochaines Étapes
+            </h3>
+            <div class="space-y-3">
+                <div class="flex items-center gap-3 p-3 bg-[#f3eee8] rounded-xl">
+                    <div class="w-8 h-8 bg-[#8aa896] text-white rounded-full flex items-center justify-center text-sm font-bold">1</div>
+                    <div>
+                        <span class="font-semibold text-[#3d4f45]">Finalisation de la simulation</span>
+                        <span class="text-sm text-[#5d7c69] ml-2">Validation avec l'équipe production</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-[#f3eee8] rounded-xl">
+                    <div class="w-8 h-8 bg-[#8aa896] text-white rounded-full flex items-center justify-center text-sm font-bold">2</div>
+                    <div>
+                        <span class="font-semibold text-[#3d4f45]">Développement du dashboard</span>
+                        <span class="text-sm text-[#5d7c69] ml-2">Prototype Grafana avec données simulées</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-[#f3eee8] rounded-xl">
+                    <div class="w-8 h-8 bg-[#8aa896] text-white rounded-full flex items-center justify-center text-sm font-bold">3</div>
+                    <div>
+                        <span class="font-semibold text-[#3d4f45]">Tests sur site</span>
+                        <span class="text-sm text-[#5d7c69] ml-2">Validation des concepts avec ENAP Oued-Smar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-[#4a6657] text-[#e6f0e9] py-6 px-6 mt-12">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-sm">Rapport Hackathon AEC 2026 - ENAP Oued-Smar</p>
+            <p class="text-xs text-[#b8c9c1] mt-1">Généré le 02/05/2026</p>
+        </div>
+    </footer>
+</body>
+</html>
+

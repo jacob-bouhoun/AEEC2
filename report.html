@@ -1,0 +1,1377 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENAP Oued-Smar - Rapport Industrie 4.0 (Complet)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .section-divider { height: 1px; background: linear-gradient(90deg, transparent, #cbd5e1, transparent); }
+        .table-scroll { max-height: 400px; overflow-y: auto; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    
+    <!-- Header -->
+    <header class="gradient-bg text-white py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center text-3xl font-bold">
+                    🚀
+                </div>
+                <div>
+                    <p class="text-emerald-300 text-sm font-semibold tracking-wider uppercase">Rapport Complet - Hackathon AEC</p>
+                    <h1 class="text-4xl md:text-5xl font-extrabold">Feuille de Route Industrie 4.0</h1>
+                </div>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-light text-slate-200 mb-4">ENAP Oued-Smar (Pilote ACS Holding)</h2>
+            <p class="text-slate-300 max-w-3xl text-lg">Analyse approfondie, classification des problèmes, solutions détaillées par piliers Industrie 4.0 et résultats quantifiés.</p>
+            <div class="flex items-center gap-6 mt-8 flex-wrap">
+                <div class="bg-slate-800/60 px-6 py-3 rounded-xl border border-slate-700">
+                    <span class="text-3xl font-bold text-emerald-400">10</span>
+                    <span class="text-slate-300 text-sm block">Mois ROI</span>
+                </div>
+                <div class="bg-slate-800/60 px-6 py-3 rounded-xl border border-slate-700">
+                    <span class="text-3xl font-bold text-blue-400">+40%</span>
+                    <span class="text-slate-300 text-sm block">Throughput</span>
+                </div>
+                <div class="bg-slate-800/60 px-6 py-3 rounded-xl border border-slate-700">
+                    <span class="text-3xl font-bold text-amber-400">-50%</span>
+                    <span class="text-slate-300 text-sm block">Downtime</span>
+                </div>
+                <div class="bg-slate-800/60 px-6 py-3 rounded-xl border border-slate-700">
+                    <span class="text-3xl font-bold text-purple-400">-90%</span>
+                    <span class="text-slate-300 text-sm block">Erreurs Formulation</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        
+        <!-- Table of Contents -->
+        <section class="mb-16">
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 bg-slate-100 text-slate-600 rounded-lg flex items-center justify-center text-lg">📑</span>
+                    Table des Matières
+                </h2>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <a href="#executive" class="block text-slate-700 hover:text-emerald-600 font-medium">1. Résumé Exécutif</a>
+                        <a href="#company" class="block text-slate-700 hover:text-emerald-600 font-medium">2. Profil d'ENAP Oued-Smar</a>
+                        <a href="#problems" class="block text-slate-700 hover:text-emerald-600 font-medium">3. Analyse Détaillée des Problèmes</a>
+                        <a href="#maturity" class="block text-slate-700 hover:text-emerald-600 font-medium">4. Niveau de Maturité Industrie 4.0</a>
+                    </div>
+                    <div class="space-y-2">
+                        <a href="#solutions" class="block text-slate-700 hover:text-emerald-600 font-medium">5. Solutions Détailsées par Pilier</a>
+                        <a href="#architecture" class="block text-slate-700 hover:text-emerald-600 font-medium">6. Architecture Système</a>
+                        <a href="#results" class="block text-slate-700 hover:text-emerald-600 font-medium">7. Résultats d'Efficacité & ROI</a>
+                        <a href="#roadmap" class="block text-slate-700 hover:text-emerald-600 font-medium">8. Feuille de Route Déploiement</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider my-12"></div>
+
+        <!-- 1. Executive Summary -->
+        <section id="executive" class="mb-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-8 flex items-center gap-3">
+                <span class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl">📋</span>
+                1. Résumé Exécutif
+            </h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                    <div class="w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center text-2xl mb-4">⚠️</div>
+                    <h3 class="text-xl font-bold mb-2">Problèmes Clés</h3>
+                    <ul class="text-slate-600 space-y-2 text-sm">
+                        <li>• Aucune donnée numérique de production</li>
+                        <li>• Machines en îlots sans interconnexion</li>
+                        <li>• Pesage manuel (erreurs élevées)</li>
+                        <li>• Pas de traçabilité bout-en-bout</li>
+                    </ul>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-4">🏭</div>
+                    <h3 class="text-xl font-bold mb-2">Maturité Actuelle</h3>
+                    <p class="text-slate-600 text-sm mb-4">2/5 (Automatisation physique, mais pas de numérique)</p>
+                    <canvas id="maturityChart" class="w-full"></canvas>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-2xl mb-4">📈</div>
+                    <h3 class="text-xl font-bold mb-2">Résultats 12 Mois</h3>
+                    <canvas id="resultsChart" class="w-full"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider my-12"></div>
+
+        <!-- 2. Company Profile -->
+        <section id="company" class="mb-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-8 flex items-center gap-3">
+                <span class="w-10 h-10 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl">🏢</span>
+                2. Profil d'ENAP Oued-Smar
+            </h2>
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                    <h3 class="text-xl font-bold mb-6 text-slate-800">Informations Générales</h3>
+                    <table class="w-full text-sm">
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="py-3 font-semibold text-slate-700">Groupe</td>
+                                <td class="py-3 text-slate-600">ACS Holding</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 font-semibold text-slate-700">Localisation</td>
+                                <td class="py-3 text-slate-600">Oued-Smar, Algérie</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 font-semibold text-slate-700">Production Cible</td>
+                                <td class="py-3 text-slate-600">25 tonnes/jour</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 font-semibold text-slate-700">Temps de Cycle</td>
+                                <td class="py-3 text-slate-600">24h (théorique)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 font-semibold text-slate-700">Certification</td>
+                                <td class="py-3 text-slate-600">ISO 9001:2015</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                    <h3 class="text-xl font-bold mb-6 text-slate-800">Produits & Secteurs</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-100">
+                            <h4 class="font-bold text-blue-800 mb-1">Peintures Carrosserie</h4>
+                            <p class="text-sm text-blue-700">Solvant et laque - Secteur automobile</p>
+                        </div>
+                        <div class="p-4 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-xl border border-emerald-100">
+                            <h4 class="font-bold text-emerald-800 mb-1">Peintures Bâtiment</h4>
+                            <p class="text-sm text-emerald-700">À base d'eau - Secteur construction</p>
+                        </div>
+                        <div class="p-4 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl border border-amber-100">
+                            <h4 class="font-bold text-amber-800 mb-1">Produits Pâteux</h4>
+                            <p class="text-sm text-amber-700">Mastics, enduits - Divers secteurs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                <h3 class="text-xl font-bold mb-6 text-slate-800">Infrastructure Technique</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="text-center p-4 bg-slate-50 rounded-xl">
+                        <div class="text-3xl mb-2">🔧</div>
+                        <h4 class="font-bold text-slate-800">Automates</h4>
+                        <p class="text-sm text-slate-600">Siemens S7-300/400/1200/1500</p>
+                    </div>
+                    <div class="text-center p-4 bg-slate-50 rounded-xl">
+                        <div class="text-3xl mb-2">🖥️</div>
+                        <h4 class="font-bold text-slate-800">SCADA</h4>
+                        <p class="text-sm text-slate-600">Movicon (par îlot)</p>
+                    </div>
+                    <div class="text-center p-4 bg-slate-50 rounded-xl">
+                        <div class="text-3xl mb-2">🔌</div>
+                        <h4 class="font-bold text-slate-800">Réseau</h4>
+                        <p class="text-sm text-slate-600">Profibus (obsolète) → Profinet prévu</p>
+                    </div>
+                    <div class="text-center p-4 bg-slate-50 rounded-xl">
+                        <div class="text-3xl mb-2">💻</div>
+                        <h4 class="font-bold text-slate-800">Systèmes</h4>
+                        <p class="text-sm text-slate-600">ERP, GMAO (pas de MES)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider my-12"></div>
+
+        <!-- 3. Detailed Problem Analysis -->
+        <section id="problems" class="mb-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-8 flex items-center gap-3">
+                <span class="w-10 h-10 bg-red-100 text-red-600 rounded-xl flex items-center justify-center text-xl">🔍</span>
+                3. Analyse Détaillée des Problèmes
+            </h2>
+            
+            <!-- Priority Distribution -->
+            <div class="grid lg:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                    <h3 class="text-xl font-bold mb-6">Répartition par Priorité</h3>
+                    <canvas id="priorityChart" class="w-full"></canvas>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                    <h3 class="text-xl font-bold mb-6">Problèmes par Dimension</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-red-50 rounded-xl border border-red-100">
+                            <span class="text-2xl">📊</span>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-red-700">Données & Pilotage</h4>
+                                <p class="text-sm text-red-600">Aucune donnée numérique, KPI non définis</p>
+                            </div>
+                            <span class="px-3 py-1 bg-red-600 text-white text-xs font-bold rounded-full">CRITIQUE</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-orange-50 rounded-xl border border-orange-100">
+                            <span class="text-2xl">🔗</span>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-orange-700">Interconnexion</h4>
+                                <p class="text-sm text-orange-600">Machines en îlots, Profibus obsolète</p>
+                            </div>
+                            <span class="px-3 py-1 bg-orange-600 text-white text-xs font-bold rounded-full">CRITIQUE</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-amber-50 rounded-xl border border-amber-100">
+                            <span class="text-2xl">🏭</span>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-amber-700">Processus</h4>
+                                <p class="text-sm text-amber-600">Pesage manuel, CQ bloquant</p>
+                            </div>
+                            <span class="px-3 py-1 bg-amber-600 text-white text-xs font-bold rounded-full">CRITIQUE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Problems by Category -->
+            <div class="space-y-8">
+                <!-- Category 1: Data & Control -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center text-2xl">📊</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">3.1 Données & Pilotage</h3>
+                            <p class="text-slate-500 text-sm">Priorité: 🔴 CRITIQUE</p>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="p-6 bg-red-50 rounded-xl border border-red-100">
+                            <h4 class="text-lg font-bold text-red-800 mb-3">3.1.1 Aucune donnée de production numérique</h4>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Constats</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Toutes les données sur papier</li>
+                                        <li>• Fiches de suivi manuelles</li>
+                                        <li>• Paramètres saisis à la main</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Impacts</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Pas de pilotage temps réel</li>
+                                        <li>• Impossible d'analyser les tendances</li>
+                                        <li>• Pas de calcul de l'OEE</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-orange-50 rounded-xl border border-orange-100">
+                            <h4 class="text-lg font-bold text-orange-800 mb-3">3.1.2 KPI non structurés et non définis</h4>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Constats</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Suivi mensuel uniquement</li>
+                                        <li>• Aucun critère précis</li>
+                                        <li>• Pas de benchmarks</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Impacts</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Réactivité quasi nulle</li>
+                                        <li>• Pas d'amélioration continue</li>
+                                        <li>• Pas de responsabilisation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Interconnection -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="w-12 h-12 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center text-2xl">🔗</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">3.2 Interconnexion & IT/OT</h3>
+                            <p class="text-slate-500 text-sm">Priorité: 🔴 CRITIQUE</p>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="p-6 bg-red-50 rounded-xl border border-red-100">
+                            <h4 class="text-lg font-bold text-red-800 mb-3">3.2.1 Machines en îlots (pas d'interconnexion)</h4>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Constats</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Salles de contrôle isolées</li>
+                                        <li>• Aucune communication entre ateliers</li>
+                                        <li>• SCADA par îlot seulement</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Impacts</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Pas de vision globale</li>
+                                        <li>• Bottlenecks non détectés</li>
+                                        <li>• Pas de coordination</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-orange-50 rounded-xl border border-orange-100">
+                            <h4 class="text-lg font-bold text-orange-800 mb-3">3.2.2 Réseau Profibus obsolète</h4>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Constats</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Profibus (technologie ancienne)</li>
+                                        <li>• Migration Profinet prévue</li>
+                                        <li>• Interfaces vieillissantes</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Impacts</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Coûts maintenance élevés</li>
+                                        <li>• Risque d'obsolescence</li>
+                                        <li>• Bande passante limitée</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-red-50 rounded-xl border border-red-100">
+                            <h4 class="text-lg font-bold text-red-800 mb-3">3.2.3 Conditionnement non connecté (80% pneumatique)</h4>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Constats</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• 80% conditionnement pneumatique</li>
+                                        <li>• Non connecté à la supervision</li>
+                                        <li>• Compresseurs non monitorés</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Impacts</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Pas de données d'efficacité</li>
+                                        <li>• Gaspillage énergétique (fuites)</li>
+                                        <li>• Risque d'arrêt total</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Processes -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-2xl">🏭</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">3.3 Processus de Fabrication</h3>
+                            <p class="text-slate-500 text-sm">Priorité: 🔴 CRITIQUE</p>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="p-6 bg-red-50 rounded-xl border border-red-100">
+                            <h4 class="text-lg font-bold text-red-800 mb-3">3.3.1 Pesage entièrement manuel</h4>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Constats</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Pesage sur buffet de pesage manuel</li>
+                                        <li>• Aucune interface de guidage</li>
+                                        <li>• Aucune validation automatique</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Impacts</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Risque ÉLEVÉ d'erreur humaine</li>
+                                        <li>• Déchets importants (lots à rejeter)</li>
+                                        <li>• Coûts matériels supplémentaires</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-amber-50 rounded-xl border border-amber-100">
+                            <h4 class="text-lg font-bold text-amber-800 mb-3">3.3.2 Contrôle Qualité bloquant (manuel)</h4>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Constats</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Validation laboratoire avant conditionnement</li>
+                                        <li>• Étape BLOQUANTE</li>
+                                        <li>• Libération: PLUSIEURS HEURES</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Impacts</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Temps de cycle augmenté</li>
+                                        <li>• Production ralentie</li>
+                                        <li>• Impossible de répondre aux pics</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 4: Maintenance -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-2xl">🔧</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">3.4 Maintenance & Fiabilité</h3>
+                            <p class="text-slate-500 text-sm">Priorité: 🟡 ÉLEVÉE</p>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto mb-6">
+                        <table class="w-full text-sm bg-slate-50 rounded-xl">
+                            <thead class="bg-slate-100">
+                                <tr>
+                                    <th class="text-left p-4 font-bold text-slate-700">Équipement</th>
+                                    <th class="text-left p-4 font-bold text-slate-700">Impact d'une Panne</th>
+                                    <th class="text-center p-4 font-bold text-slate-700">Criticité</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr class="bg-red-50">
+                                    <td class="p-4 font-medium text-slate-800">Broyeurs</td>
+                                    <td class="p-4 text-slate-600">Arrêt TOTAL de la production (goulot)</td>
+                                    <td class="p-4 text-center"><span class="px-3 py-1 bg-red-600 text-white text-xs font-bold rounded-full">CRITIQUE</span></td>
+                                </tr>
+                                <tr class="bg-red-50">
+                                    <td class="p-4 font-medium text-slate-800">Pompes de transfert</td>
+                                    <td class="p-4 text-slate-600">Blocage du flux entre cuves</td>
+                                    <td class="p-4 text-center"><span class="px-3 py-1 bg-red-600 text-white text-xs font-bold rounded-full">CRITIQUE</span></td>
+                                </tr>
+                                <tr class="bg-red-50">
+                                    <td class="p-4 font-medium text-slate-800">Compresseurs</td>
+                                    <td class="p-4 text-slate-600">80% du conditionnement à l'arrêt</td>
+                                    <td class="p-4 text-center"><span class="px-3 py-1 bg-red-600 text-white text-xs font-bold rounded-full">CRITIQUE</span></td>
+                                </tr>
+                                <tr class="bg-amber-50">
+                                    <td class="p-4 font-medium text-slate-800">Chaudières</td>
+                                    <td class="p-4 text-slate-600">Arrêt des réacteurs (chauffage)</td>
+                                    <td class="p-4 text-center"><span class="px-3 py-1 bg-amber-600 text-white text-xs font-bold rounded-full">ÉLEVÉE</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-6 bg-amber-50 rounded-xl border border-amber-100">
+                        <h4 class="text-lg font-bold text-amber-800 mb-3">3.4.1 Gestion des pièces de rechange (RISQUE MAJEUR)</h4>
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <h5 class="font-semibold text-slate-700 mb-2">Constats</h5>
+                                <ul class="text-slate-600 space-y-1">
+                                    <li>• Forte dépendance fournisseurs ÉTRANGERS</li>
+                                    <li>• Pièces ANCIENNES (plus disponibles)</li>
+                                    <li>• Stock de sécurité mais DELAIS LONGS</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold text-slate-700 mb-2">Impacts</h5>
+                                <ul class="text-slate-600 space-y-1">
+                                    <li>• Risque d'arrêt prolongé</li>
+                                    <li>• Coûts élevés adaptation machines</li>
+                                    <li>• Délais d'approvisionnement longs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider my-12"></div>
+
+        <!-- 4. Maturity Assessment -->
+        <section id="maturity" class="mb-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-8 flex items-center gap-3">
+                <span class="w-10 h-10 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl">📊</span>
+                4. Niveau de Maturité Industrie 4.0
+            </h2>
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                    <h3 class="text-xl font-bold mb-6">Échelle de Maturité (5 Niveaux)</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-xl">
+                            <span class="w-10 h-10 bg-slate-300 text-slate-700 rounded-full flex items-center justify-center font-bold">1</span>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Initial</h4>
+                                <p class="text-sm text-slate-600">Processus manuels, pas d'automatisation</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-red-50 rounded-xl border-l-4 border-red-500">
+                            <span class="w-10 h-10 bg-red-500 text-white rounded-full flex items-center justify-center font-bold">2</span>
+                            <div>
+                                <h4 class="font-bold text-red-800">Automatisation Partielle (ENAP)</h4>
+                                <p class="text-sm text-red-700">Machines automatisées, mais en îlots, pas de numérique</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-amber-50 rounded-xl">
+                            <span class="w-10 h-10 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold">3</span>
+                            <div>
+                                <h4 class="font-bold text-amber-800">Connectée</h4>
+                                <p class="text-sm text-amber-700">Machines interconnectées, données collectées</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-blue-50 rounded-xl">
+                            <span class="w-10 h-10 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold">4</span>
+                            <div>
+                                <h4 class="font-bold text-blue-800">Prédictive</h4>
+                                <p class="text-sm text-blue-700">Analyse des données, maintenance prédictive</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-emerald-50 rounded-xl">
+                            <span class="w-10 h-10 bg-emerald-500 text-white rounded-full flex items-center justify-center font-bold">5</span>
+                            <div>
+                                <h4 class="font-bold text-emerald-800">Usine Intelligente</h4>
+                                <p class="text-sm text-emerald-700">Auto-optimisation, décisions décentralisées</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                    <h3 class="text-xl font-bold mb-6">Radar Maturité Actuelle vs Cible</h3>
+                    <canvas id="maturityRadarChart" class="w-full"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider my-12"></div>
+
+        <!-- 5. Detailed Solutions -->
+        <section id="solutions" class="mb-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-8 flex items-center gap-3">
+                <span class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl">💡</span>
+                5. Solutions Détailsées par Pilier Industrie 4.0
+            </h2>
+
+            <!-- Pillar 1: Interconnection -->
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100 mb-8">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-3xl">🔗</div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-800">Pilier 1: Interconnexion</h3>
+                        <p class="text-slate-500 text-sm">Connecter les machines, les systèmes et les personnes</p>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="p-6 bg-gradient-to-r from-blue-50 to-slate-50 rounded-xl border border-blue-100">
+                        <h4 class="text-lg font-bold text-blue-800 mb-4">Solution 1.1: Migration Profibus → Profinet</h4>
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div class="text-sm space-y-4">
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Description</h5>
+                                    <p class="text-slate-600">Utiliser des passerelles Profibus→Profinet pour éviter de remplacer tous les câbles d'un coup. Connecter toutes les salles de contrôle à une supervision centrale.</p>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Outils</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Passerelles: Siemens PN/PB Link, Anybus</li>
+                                        <li>• Switchs: Siemens SCALANCE</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Étapes</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>1. Pilote sur les broyeurs (mois 1)</li>
+                                        <li>2. Connecter 3 ateliers (mois 2-3)</li>
+                                        <li>3. Migrer le reste (mois 4-6)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="text-sm space-y-4">
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Efficacité</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Vision globale temps réel</li>
+                                        <li>• Réduction temps d'attente: -15%</li>
+                                        <li>• Coûts maintenance: -20%</li>
+                                    </ul>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg border border-blue-200">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-semibold text-slate-700">Coût</span>
+                                        <span class="text-lg font-bold text-blue-600">€40k-60k</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm font-semibold text-slate-700">ROI</span>
+                                        <span class="text-lg font-bold text-emerald-600">&lt; 8 mois</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-gradient-to-r from-blue-50 to-slate-50 rounded-xl border border-blue-100">
+                        <h4 class="text-lg font-bold text-blue-800 mb-4">Solution 1.2: Monitoring Conditionnement & Compresseurs</h4>
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div class="text-sm space-y-4">
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Description</h5>
+                                    <p class="text-slate-600">Ajouter capteurs de débit/pression/température sur compresseurs et conditionneuses. Détecter fuites d'air comprimé (gaspillage énergétique).</p>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Outils</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Capteurs: Siemens SITRANS P/F</li>
+                                        <li>• Détecteurs fuites: Ultrasoniques</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="text-sm space-y-4">
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Efficacité</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Consommation énergétique: -15-20%</li>
+                                        <li>• Downtime conditionnement: -25%</li>
+                                    </ul>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg border border-blue-200">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-semibold text-slate-700">Coût</span>
+                                        <span class="text-lg font-bold text-blue-600">€20k-30k</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm font-semibold text-slate-700">ROI</span>
+                                        <span class="text-lg font-bold text-emerald-600">&lt; 5 mois</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 2: Information Transparency -->
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100 mb-8">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-3xl">📊</div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-800">Pilier 2: Transparence de l'Information</h3>
+                        <p class="text-slate-500 text-sm">Rendre les données visibles, compréhensibles et utilisables</p>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="p-6 bg-gradient-to-r from-emerald-50 to-slate-50 rounded-xl border border-emerald-100">
+                        <h4 class="text-lg font-bold text-emerald-800 mb-4">Solution 2.1: Plateforme de Données + Dashboard Temps Réel</h4>
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div class="text-sm space-y-4">
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Description</h5>
+                                    <p class="text-slate-600">Collecter données des PLC Siemens via IoT gateways. Stocker dans lac de données (InfluxDB + PostgreSQL). Dashboard Grafana/Power BI avec OEE, throughput, bottlenecks.</p>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Outils</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Gateways: Siemens IoT 2050, Moxa</li>
+                                        <li>• Base de données: InfluxDB + PostgreSQL</li>
+                                        <li>• Dashboard: Grafana/Power BI</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Étapes</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>1. Installer 4-5 gateways (mois 1)</li>
+                                        <li>2. Connecter PLC S7 (mois 1-2)</li>
+                                        <li>3. Déployer dashboard (mois 2-3)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="text-sm space-y-4">
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Efficacité</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Temps de décision: heures → secondes</li>
+                                        <li>• Calcul OEE: 1ère fois (cible: 75-80%)</li>
+                                        <li>• Throughput: +15-20%</li>
+                                    </ul>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg border border-emerald-200">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-semibold text-slate-700">Coût</span>
+                                        <span class="text-lg font-bold text-emerald-600">€60k-80k</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm font-semibold text-slate-700">ROI</span>
+                                        <span class="text-lg font-bold text-emerald-600">&lt; 6 mois</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 3: Technical Assistance -->
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100 mb-8">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-3xl">🤝</div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-800">Pilier 3: Assistance Technique</h3>
+                        <p class="text-slate-500 text-sm">Aider les opérateurs avec des outils intelligents</p>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="p-6 bg-gradient-to-r from-purple-50 to-slate-50 rounded-xl border border-purple-100">
+                        <h4 class="text-lg font-bold text-purple-800 mb-4">Solution 3.1: Pesage Intelligent avec Guidage Visuel</h4>
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div class="text-sm space-y-4">
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Description</h5>
+                                    <p class="text-slate-600">Ajouter HMI tactile au buffet de pesage. Capteurs poids haute précision avec arrêt automatique. Scanner codes-barres matières premières. Lier à gestion de recettes.</p>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Outils</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• HMI: Siemens SIMATIC HMI KTP</li>
+                                        <li>• Capteurs: Mettler Toledo, Sartorius</li>
+                                        <li>• Scanners: Zebra DS2200</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Étapes</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>1. Pilote 1 ligne (mois 1)</li>
+                                        <li>2. Tester & ajuster (mois 2)</li>
+                                        <li>3. Étendre à toutes lignes (mois 3-4)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="text-sm space-y-4">
+                                <div>
+                                    <h5 class="font-semibold text-slate-700 mb-2">Efficacité</h5>
+                                    <ul class="text-slate-600 space-y-1">
+                                        <li>• Erreurs de formulation: -90%</li>
+                                        <li>• Déchets matières: -5-10%</li>
+                                        <li>• Temps de pesage: -30%</li>
+                                    </ul>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg border border-purple-200">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-semibold text-slate-700">Coût par ligne</span>
+                                        <span class="text-lg font-bold text-purple-600">€25k-35k</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm font-semibold text-slate-700">ROI</span>
+                                        <span class="text-lg font-bold text-emerald-600">&lt; 4 mois</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 4: Traceability -->
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100 mb-8">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-14 h-14 bg-pink-100 text-pink-600 rounded-2xl flex items-center justify-center text-3xl">📦</div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-800">Pilier 4: Traçabilité & Jumeau Numérique</h3>
+                        <p class="text-slate-500 text-sm">Suivre chaque lot depuis la matière première jusqu'au client</p>
+                    </div>
+                </div>
+                <div class="p-6 bg-gradient-to-r from-pink-50 to-slate-50 rounded-xl border border-pink-100">
+                    <h4 class="text-lg font-bold text-pink-800 mb-4">Solution 4.1: Traçabilité Lot avec QR Codes</h4>
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <div class="text-sm space-y-4">
+                            <div>
+                                <h5 class="font-semibold text-slate-700 mb-2">Description</h5>
+                                <p class="text-slate-600">Générer QR code unique par lot. Scanner à chaque étape (pesage → mélange → broyage → conditionnement → stock). Historique complet en base de données.</p>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold text-slate-700 mb-2">Outils</h5>
+                                <ul class="text-slate-600 space-y-1">
+                                    <li>• QR codes: Zebra Design Studio</li>
+                                    <li>• Scanners: Datalogic PowerScan</li>
+                                    <li>• Interface: Microsoft Power Apps</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="text-sm space-y-4">
+                            <div>
+                                <h5 class="font-semibold text-slate-700 mb-2">Efficacité</h5>
+                                <ul class="text-slate-600 space-y-1">
+                                    <li>• Temps traçabilité: heures → 10s</li>
+                                    <li>• Portée rappels: -80%</li>
+                                    <li>• Taux rebuts: -20%</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-white rounded-lg border border-pink-200">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-semibold text-slate-700">Coût</span>
+                                    <span class="text-lg font-bold text-pink-600">€15k-25k</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-semibold text-slate-700">ROI</span>
+                                    <span class="text-lg font-bold text-emerald-600">&lt; 5 mois</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 5: Predictive Maintenance -->
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-3xl">🔧</div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-800">Pilier 5: Maintenance Prédictive</h3>
+                        <p class="text-slate-500 text-sm">Prédire les pannes avant qu'elles ne se produisent</p>
+                    </div>
+                </div>
+                <div class="p-6 bg-gradient-to-r from-amber-50 to-slate-50 rounded-xl border border-amber-100">
+                    <h4 class="text-lg font-bold text-amber-800 mb-4">Solution 5.1: Maintenance Prédictive + Optimisation Stock Pièces</h4>
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <div class="text-sm space-y-4">
+                            <div>
+                                <h5 class="font-semibold text-slate-700 mb-2">Description</h5>
+                                <p class="text-slate-600">Ajouter capteurs vibration/température sur équipements critiques. Lier à GMAO. Prédire pannes et commander pièces juste à temps.</p>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold text-slate-700 mb-2">Équipements à Monitorer d'Abord</h5>
+                                <ul class="text-slate-600 space-y-1">
+                                    <li>1. Broyeurs (goulot d'étranglement)</li>
+                                    <li>2. Pompes de transfert</li>
+                                    <li>3. Compresseurs (80% conditionnement)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="text-sm space-y-4">
+                            <div>
+                                <h5 class="font-semibold text-slate-700 mb-2">Efficacité</h5>
+                                <ul class="text-slate-600 space-y-1">
+                                    <li>• Downtime imprévu: -40-50%</li>
+                                    <li>• Coût stock: -30%</li>
+                                    <li>• Durée de vie équipements: +20%</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-white rounded-lg border border-amber-200">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-semibold text-slate-700">Coût</span>
+                                    <span class="text-lg font-bold text-amber-600">€15k-25k</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-semibold text-slate-700">ROI</span>
+                                    <span class="text-lg font-bold text-emerald-600">&lt; 7 mois</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider my-12"></div>
+
+        <!-- 6. Architecture -->
+        <section id="architecture" class="mb-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-8 flex items-center gap-3">
+                <span class="w-10 h-10 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl">🏗️</span>
+                6. Architecture Système Proposée
+            </h2>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                <div class="mermaid text-center">
+graph TD
+    A[Machines<br/>Siemens PLC] -->|Profibus| B[Passerelles<br/>IoT Gateway]
+    B -->|Profinet| C[Plateforme Données<br/>InfluxDB + PostgreSQL]
+    C --> D[Dashboard<br/>Grafana/Power BI]
+    C --> E[Maintenance Prédictive<br/>ML Models]
+    C --> F[Traçabilité Lot<br/>QR Codes]
+    C --> G[Pesage Intelligent<br/>HMI + Capteurs]
+    H[Operateurs] -->|Tablette Industrielle| D
+    H -->|Scanner QR| F
+    I[Maintenance] -->|GMAO| E
+    J[Fournisseurs] -->|API| E
+    style A fill:#f1f5f9,stroke:#334155,stroke-width:2px
+    style B fill:#dbeafe,stroke:#3b82f6,stroke-width:2px
+    style C fill:#dcfce7,stroke:#16a34a,stroke-width:2px
+    style D fill:#fef3c7,stroke:#d97706,stroke-width:2px
+    style E fill:#f3e8ff,stroke:#9333ea,stroke-width:2px
+    style F fill:#fce7f3,stroke:#db2777,stroke-width:2px
+    style G fill:#ecfdf5,stroke:#059669,stroke-width:2px
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider my-12"></div>
+
+        <!-- 7. Results -->
+        <section id="results" class="mb-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-8 flex items-center gap-3">
+                <span class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl">📈</span>
+                7. Résultats d'Efficacité & ROI
+            </h2>
+            
+            <div class="overflow-x-auto bg-white rounded-2xl shadow-lg border border-slate-100 mb-8">
+                <table class="w-full text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-100">
+                        <tr>
+                            <th class="text-left p-6 font-bold text-slate-700">Métrique</th>
+                            <th class="text-center p-6 font-bold text-slate-700">État Actuel</th>
+                            <th class="text-center p-6 font-bold text-slate-700">Après 12 Mois</th>
+                            <th class="text-center p-6 font-bold text-emerald-700">Amélioration</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-6 font-medium text-slate-800">Throughput</td>
+                            <td class="p-6 text-center text-slate-600">~22 tonnes/jour</td>
+                            <td class="p-6 text-center font-bold text-slate-800">30-32 tonnes/jour</td>
+                            <td class="p-6 text-center font-bold text-emerald-600">+36-45%</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-6 font-medium text-slate-800">OEE (Overall Equipment Effectiveness)</td>
+                            <td class="p-6 text-center text-slate-600">Inconnu</td>
+                            <td class="p-6 text-center font-bold text-slate-800">75-80%</td>
+                            <td class="p-6 text-center font-bold text-emerald-600">Industry Benchmark</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-6 font-medium text-slate-800">Temps de Cycle</td>
+                            <td class="p-6 text-center text-slate-600">24h (théorique)</td>
+                            <td class="p-6 text-center font-bold text-slate-800">18h</td>
+                            <td class="p-6 text-center font-bold text-emerald-600">-25%</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-6 font-medium text-slate-800">Erreurs de Formulation</td>
+                            <td class="p-6 text-center text-slate-600">Élevé</td>
+                            <td class="p-6 text-center font-bold text-slate-800">Faible</td>
+                            <td class="p-6 text-center font-bold text-emerald-600">-90%</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-6 font-medium text-slate-800">Taux de Rebuts</td>
+                            <td class="p-6 text-center text-slate-600">5-8%</td>
+                            <td class="p-6 text-center font-bold text-slate-800">2-3%</td>
+                            <td class="p-6 text-center font-bold text-emerald-600">-60%</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-6 font-medium text-slate-800">Downtime Imprévu</td>
+                            <td class="p-6 text-center text-slate-600">Élevé</td>
+                            <td class="p-6 text-center font-bold text-slate-800">Modéré</td>
+                            <td class="p-6 text-center font-bold text-emerald-600">-40-50%</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-6 font-medium text-slate-800">Consommation Énergétique</td>
+                            <td class="p-6 text-center text-slate-600">Base</td>
+                            <td class="p-6 text-center font-bold text-slate-800">-15-20%</td>
+                            <td class="p-6 text-center font-bold text-emerald-600">Réduction</td>
+                        </tr>
+                        <tr class="hover:bg-emerald-50">
+                            <td class="p-6 font-bold text-emerald-800">ROI Global</td>
+                            <td class="p-6 text-center text-slate-600">—</td>
+                            <td class="p-6 text-center font-bold text-emerald-800">&lt; 10 mois</td>
+                            <td class="p-6 text-center font-bold text-emerald-600">Excellent</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                    <h3 class="text-xl font-bold mb-6 text-slate-800">Amélioration des Métriques Clés</h3>
+                    <canvas id="metricsChart" class="w-full"></canvas>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                    <h3 class="text-xl font-bold mb-6 text-slate-800">Investissement vs Gains</h3>
+                    <canvas id="roiChart" class="w-full"></canvas>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                <h3 class="text-xl font-bold mb-6 text-slate-800">Répartition Détaillée du Budget</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="p-4 bg-slate-50 rounded-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-semibold text-slate-700">Plateforme Données + Dashboard</span>
+                            <span class="text-lg font-bold text-slate-800">€70k</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-emerald-500 h-2 rounded-full" style="width: 28%"></div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-semibold text-slate-700">Pesage Intelligent (3 lignes)</span>
+                            <span class="text-lg font-bold text-slate-800">€90k</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-blue-500 h-2 rounded-full" style="width: 36%"></div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-semibold text-slate-700">Interconnexion Profinet</span>
+                            <span class="text-lg font-bold text-slate-800">€50k</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-amber-500 h-2 rounded-full" style="width: 20%"></div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-semibold text-slate-700">Maintenance Prédictive</span>
+                            <span class="text-lg font-bold text-slate-800">€20k</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-purple-500 h-2 rounded-full" style="width: 8%"></div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-semibold text-slate-700">Traçabilité Lot</span>
+                            <span class="text-lg font-bold text-slate-800">€20k</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-pink-500 h-2 rounded-full" style="width: 8%"></div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gradient-to-r from-emerald-50 to-emerald-100 rounded-xl border border-emerald-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-bold text-emerald-800">TOTAL</span>
+                            <span class="text-xl font-bold text-emerald-700">€250k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider my-12"></div>
+
+        <!-- 8. Roadmap -->
+        <section id="roadmap" class="mb-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-8 flex items-center gap-3">
+                <span class="w-10 h-10 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-xl">📅</span>
+                8. Feuille de Route Déploiement (12 Mois)
+            </h2>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                <div class="space-y-8">
+                    <!-- Q1 -->
+                    <div class="flex items-start gap-6">
+                        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center font-bold text-xl flex-shrink-0">Q1</div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-3">Quick Wins (Mois 1-3)</h3>
+                            <p class="text-slate-600 mb-4">Objectif: Impact visible rapide pour convaincre les parties prenantes</p>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+                                    <h4 class="font-bold text-emerald-800 mb-2">Mois 1</h4>
+                                    <ul class="text-sm text-emerald-700 space-y-1">
+                                        <li>• Installer IoT gateways</li>
+                                        <li>• Pilote pesage intelligent</li>
+                                        <li>• Capteurs sur 2 broyeurs</li>
+                                    </ul>
+                                </div>
+                                <div class="p-4 bg-blue-50 rounded-xl border border-blue-100">
+                                    <h4 class="font-bold text-blue-800 mb-2">Mois 2-3</h4>
+                                    <ul class="text-sm text-blue-700 space-y-1">
+                                        <li>• Déployer dashboard temps réel</li>
+                                        <li>• Connecter 3 ateliers</li>
+                                        <li>• Tester & ajuster solutions</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-emerald-100 text-emerald-700 rounded-lg text-sm font-semibold">
+                                <span>🎯</span>
+                                <span>Impact: +10% throughput</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full h-px bg-slate-200"></div>
+                    
+                    <!-- Q2 -->
+                    <div class="flex items-start gap-6">
+                        <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center font-bold text-xl flex-shrink-0">Q2</div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-3">Scale Up (Mois 4-6)</h3>
+                            <p class="text-slate-600 mb-4">Objectif: Généraliser les solutions pilotes à toute l'usine</p>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-blue-50 rounded-xl border border-blue-100">
+                                    <h4 class="font-bold text-blue-800 mb-2">Mois 4-5</h4>
+                                    <ul class="text-sm text-blue-700 space-y-1">
+                                        <li>• Pesage intelligent sur toutes lignes</li>
+                                        <li>• Déployer traçabilité lot complète</li>
+                                    </ul>
+                                </div>
+                                <div class="p-4 bg-purple-50 rounded-xl border border-purple-100">
+                                    <h4 class="font-bold text-purple-800 mb-2">Mois 5-6</h4>
+                                    <ul class="text-sm text-purple-700 space-y-1">
+                                        <li>• Maintenance prédictive sur tous équipements</li>
+                                        <li>• Former les équipes</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-700 rounded-lg text-sm font-semibold">
+                                <span>🎯</span>
+                                <span>Impact: +20% throughput</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full h-px bg-slate-200"></div>
+                    
+                    <!-- Q3-Q4 -->
+                    <div class="flex items-start gap-6">
+                        <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center font-bold text-xl flex-shrink-0">Q3-Q4</div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-3">Optimisation (Mois 7-12)</h3>
+                            <p class="text-slate-600 mb-4">Objectif: Passer à l'usine intelligente et prédictive</p>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-purple-50 rounded-xl border border-purple-100">
+                                    <h4 class="font-bold text-purple-800 mb-2">Mois 7-9</h4>
+                                    <ul class="text-sm text-purple-700 space-y-1">
+                                        <li>• Implémenter MES</li>
+                                        <li>• IA pour qualité prédictive</li>
+                                    </ul>
+                                </div>
+                                <div class="p-4 bg-amber-50 rounded-xl border border-amber-100">
+                                    <h4 class="font-bold text-amber-800 mb-2">Mois 10-12</h4>
+                                    <ul class="text-sm text-amber-700 space-y-1">
+                                        <li>• Formation complète du personnel</li>
+                                        <li>• Optimisation continue</li>
+                                        <li>• Préparation déploiement autres sites ACS</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-purple-100 text-purple-700 rounded-lg text-sm font-semibold">
+                                <span>🎯</span>
+                                <span>Impact: OEE 75-80%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider my-12"></div>
+
+        <!-- Conclusion -->
+        <section class="mb-12">
+            <div class="gradient-bg text-white p-10 rounded-3xl">
+                <h2 class="text-3xl font-bold mb-4">Conclusion & Appel à l'Action</h2>
+                <p class="text-slate-200 text-lg mb-6 max-w-3xl">
+                    ENAP Oued-Smar a tous les atouts pour réussir sa transformation Industrie 4.0: infrastructure réseau disponible, automates Siemens compatibles, et volonté des équipes. 
+                    Les solutions proposées sont <strong class="text-white">modulaires, à ROI rapide, et adaptables à tous les secteurs d'ACS Holding</strong> (peinture, détergent, dispositifs médicaux, etc.).
+                </p>
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-slate-800/70 p-6 rounded-xl border border-slate-700">
+                        <h3 class="text-lg font-bold mb-2">Pourquoi Ça Marche?</h3>
+                        <ul class="text-sm text-slate-300 space-y-1">
+                            <li>• Utilise l'existant (Siemens)</li>
+                            <li>• Système parallèle d'abord</li>
+                            <li>• Progressif, pas brutal</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-800/70 p-6 rounded-xl border border-slate-700">
+                        <h3 class="text-lg font-bold mb-2">Extensible à ACS</h3>
+                        <ul class="text-sm text-slate-300 space-y-1">
+                            <li>• Architecture modulaire</li>
+                            <li>• Adaptable à tous secteurs</li>
+                            <li>• Sécurité & souveraineté</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-800/70 p-6 rounded-xl border border-slate-700">
+                        <h3 class="text-lg font-bold mb-2">Humain-Centric</h3>
+                        <ul class="text-sm text-slate-300 space-y-1">
+                            <li>• Formation incluse</li>
+                            <li>• Assistance, pas remplacement</li>
+                            <li>• Collaboration homme-machine</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-6">
+                    <div class="bg-slate-800/70 px-8 py-5 rounded-xl border border-slate-700">
+                        <span class="text-sm text-slate-300 block mb-1">Budget Total Recommandé</span>
+                        <span class="text-4xl font-bold text-emerald-400">€250k</span>
+                    </div>
+                    <div class="bg-slate-800/70 px-8 py-5 rounded-xl border border-slate-700">
+                        <span class="text-sm text-slate-300 block mb-1">Gains Annuels Estimés</span>
+                        <span class="text-4xl font-bold text-blue-400">€400k-600k</span>
+                    </div>
+                    <div class="bg-slate-800/70 px-8 py-5 rounded-xl border border-slate-700">
+                        <span class="text-sm text-slate-300 block mb-1">ROI</span>
+                        <span class="text-4xl font-bold text-amber-400">&lt; 10 mois</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-300 py-8 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-lg mb-2 font-semibold">Rapport Hackathon AEC 2026 - ENAP Oued-Smar</p>
+            <p class="text-sm text-slate-500">Généré le 01/05/2026 | ACS Holding</p>
+        </div>
+    </footer>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+
+        // Maturity Chart (Small)
+        const maturityCtx = document.getElementById('maturityChart').getContext('2d');
+        new Chart(maturityCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Auto', 'Connect', 'Données', 'Traçabilité', 'Décision'],
+                datasets: [{
+                    label: 'Actuel',
+                    data: [3, 2, 1, 1, 1],
+                    borderColor: 'rgb(239, 68, 68)',
+                    backgroundColor: 'rgba(239, 68, 68, 0.2)',
+                    pointBackgroundColor: 'rgb(239, 68, 68)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(239, 68, 68)'
+                }, {
+                    label: 'Cible',
+                    data: [4, 4, 4, 4, 4],
+                    borderColor: 'rgb(16, 185, 129)',
+                    backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                    pointBackgroundColor: 'rgb(16, 185, 129)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(16, 185, 129)'
+                }]
+            },
+            options: {
+                scales: {
+                    r: { beginAtZero: true, max: 5, ticks: { stepSize: 1 } }
+                },
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } }
+            }
+        });
+
+        // Results Chart (Doughnut)
+        const resultsCtx = document.getElementById('resultsChart').getContext('2d');
+        new Chart(resultsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Throughput +40%', 'Downtime -50%', 'Erreurs -90%'],
+                datasets: [{
+                    data: [40, 50, 90],
+                    backgroundColor: ['#3b82f6', '#f59e0b', '#10b981'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+                cutout: '65%'
+            }
+        });
+
+        // Priority Chart (Bar)
+        const priorityCtx = document.getElementById('priorityChart').getContext('2d');
+        new Chart(priorityCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Critique', 'Moyenne', 'Basse'],
+                datasets: [{
+                    label: 'Nombre de Problèmes',
+                    data: [5, 5, 2],
+                    backgroundColor: ['#ef4444', '#f59e0b', '#10b981'],
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                scales: { y: { beginAtZero: true, max: 6 } },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        // Maturity Radar (Big)
+        const maturityRadarCtx = document.getElementById('maturityRadarChart').getContext('2d');
+        new Chart(maturityRadarCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Automatisation', 'Connectivité', 'Données', 'Traçabilité', 'Décision'],
+                datasets: [{
+                    label: 'Actuel',
+                    data: [3, 2, 1, 1, 1],
+                    borderColor: 'rgb(239, 68, 68)',
+                    backgroundColor: 'rgba(239, 68, 68, 0.2)',
+                    pointBackgroundColor: 'rgb(239, 68, 68)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(239, 68, 68)'
+                }, {
+                    label: 'Cible 12 mois',
+                    data: [4, 4, 4, 4, 4],
+                    borderColor: 'rgb(16, 185, 129)',
+                    backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                    pointBackgroundColor: 'rgb(16, 185, 129)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(16, 185, 129)'
+                }]
+            },
+            options: {
+                scales: {
+                    r: { beginAtZero: true, max: 5, ticks: { stepSize: 1 } }
+                },
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        // Metrics Chart
+        const metricsCtx = document.getElementById('metricsChart').getContext('2d');
+        new Chart(metricsCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Throughput', 'OEE', 'Erreurs', 'Downtime'],
+                datasets: [{
+                    label: 'Actuel',
+                    data: [22, 0, 100, 100],
+                    backgroundColor: 'rgba(148, 163, 184, 0.7)',
+                    borderRadius: 4
+                }, {
+                    label: 'Cible',
+                    data: [31, 77, 10, 50],
+                    backgroundColor: 'rgba(16, 185, 129, 0.9)',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                scales: { y: { beginAtZero: true } },
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        // ROI Chart
+        const roiCtx = document.getElementById('roiChart').getContext('2d');
+        new Chart(roiCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Investissement', 'Gains Annuels'],
+                datasets: [{
+                    label: 'Montant (k€)',
+                    data: [250, 500],
+                    backgroundColor: ['#94a3b8', '#10b981'],
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                scales: { y: { beginAtZero: true } },
+                plugins: { legend: { display: false } }
+            }
+        });
+    </script>
+</body>
+</html>

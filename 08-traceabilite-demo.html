@@ -1,0 +1,879 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulation Traçabilité - ENAP Oued-Smar Industrie 4.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f3eee8; }
+        .gradient-bg { background: linear-gradient(135deg, #5d7c69 0%, #4a6657 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(93,124,105,0.15); }
+        .step-completed { border-left: 4px solid #5d7c69; background: linear-gradient(to right, #e8f0e9, #f3eee8); }
+        .step-active { border-left: 4px solid #8aa896; background: linear-gradient(to right, #e8e0d6, #f9f7f3); }
+        .step-error { border-left: 4px solid #dc2626; background: linear-gradient(to right, #fecaca, #fee2e2); }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+        #simulation-container { position: relative; width:100%; height:500px; border-radius:1rem; overflow:hidden; background-image: url('background.png'); background-size: cover; background-position: center; }
+        .bidon { position:absolute; width:80px; height:100px; transition: all 0.8s cubic-bezier(0.4,0,0.2,1); z-index:10; }
+        .bidon img { width:100%; height:100%; object-fit: contain; }
+        .bidon.rejected { filter: drop-shadow(0 0 10px #dc2626); }
+        .step-indicator { position:absolute; top:20px; width:80px; height:80px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:bold; color:white; box-shadow:0 4px 12px rgba(0,0,0,0.3); z-index:5; transition:all 0.3s ease; }
+        .step-indicator.active { transform:scale(1.15); box-shadow:0 6px 20px rgba(0,0,0,0.4); }
+        .step-indicator.completed { background:linear-gradient(135deg,#5d7c69,#4a6657) !important; }
+        .step-indicator.rejected { background:linear-gradient(135deg,#dc2626,#b91c1c) !important; animation: pulse 1s infinite; }
+        .problem-btn.active { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color: white; border-color: #b91c1c; }
+        .shake { animation: shake 0.5s ease-in-out; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        @media (max-width: 768px) {
+            #simulation-container { height:350px; }
+            .step-indicator { width:50px; height:50px; font-size:16px; }
+            .bidon { width:50px; height:70px; }
+        }
+    </style>
+</head>
+<body class="bg-[#f3eee8] text-[#3d4f45]">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-4 px-6 fixed w-full top-0 z-50 shadow-xl">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center text-white font-bold text-xl">🚀</div>
+                    <div>
+                        <h1 class="text-xl font-bold">ENAP Oued-Smar</h1>
+                        <p class="text-sm text-emerald-300">Industrie 4.0 - Traçabilité Lot</p>
+                    </div>
+                </a>
+            </div>
+            <nav class="hidden md:flex items-center gap-6">
+                <a href="index.html" class="hover:text-emerald-200 transition">← Retour à l'Accueil</a>
+                <a href="solutions-appliquees.html" class="hover:text-emerald-200 transition">Solutions Mises en Œuvre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-12 px-4 max-w-7xl mx-auto">
+        <!-- Formulaire de Création de Lot + Scénario Problème -->
+        <section class="grid lg:grid-cols-2 gap-8 mb-8">
+            <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                <h2 class="text-2xl font-bold text-[#3d4f45] mb-6 flex items-center gap-3">
+                    <span class="text-3xl">🎯</span> Nouveau Lot de Production
+                </h2>
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-[#5d7c69] mb-2">Numéro de lot</label>
+                        <input type="text" id="lotNumber" placeholder="LOT-2026-05-001" class="w-full px-4 py-3 border border-[#e8e0d6] rounded-lg focus:ring-2 focus:ring-[#5d7c69] focus:border-transparent transition bg-[#f9f7f3]">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-[#5d7c69] mb-2">Type de peinture</label>
+                        <select id="paintType" class="w-full px-4 py-3 border border-[#e8e0d6] rounded-lg focus:ring-2 focus:ring-[#5d7c69] transition bg-[#f9f7f3]">
+                            <option value="Carrosserie">🚗 Carrosserie</option>
+                            <option value="Bâtiment">🏠 Bâtiment</option>
+                            <option value="Pâteux">🎨 Pâteux</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-[#5d7c69] mb-2">Quantité (kg)</label>
+                        <input type="number" id="quantity" value="25" min="1" max="1000" class="w-full px-4 py-3 border border-[#e8e0d6] rounded-lg focus:ring-2 focus:ring-[#5d7c69] transition bg-[#f9f7f3]">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-[#5d7c69] mb-2">Vitesse simulation</label>
+                        <select id="speed" class="w-full px-4 py-3 border border-[#e8e0d6] rounded-lg focus:ring-2 focus:ring-[#5d7c69] transition bg-[#f9f7f3]">
+                            <option value="2500">🐢 Lente (2.5s)</option>
+                            <option value="1500" selected>🚶 Normale (1.5s)</option>
+                            <option value="800">🚀 Rapide (0.8s)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <button id="btnStart" class="flex-1 md:flex-none px-8 py-3 bg-gradient-to-r from-[#5d7c69] to-[#4a6657] text-white font-semibold rounded-lg hover:from-[#4a6657] hover:to-[#3d4f45] transition transform hover:scale-105 shadow-lg">
+                        ▶️ Démarrer la Production
+                    </button>
+                    <button id="btnStop" class="flex-1 md:flex-none px-8 py-3 bg-gradient-to-r from-red-500 to-orange-500 text-white font-semibold rounded-lg hover:from-red-600 hover:to-orange-600 transition transform hover:scale-105 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        ⏹️ Arrêter
+                    </button>
+                    <button id="btnReset" class="px-8 py-3 bg-[#4a6657] text-white font-semibold rounded-lg hover:bg-[#3d4f45] transition">
+                        🔄 Réinitialiser
+                    </button>
+                </div>
+                <div id="productionStatus" class="mt-4 hidden">
+                    <div class="flex items-center gap-3 bg-[#e8f0e9] border border-[#8aa896] rounded-lg p-4">
+                        <div class="w-3 h-3 bg-[#5d7c69] rounded-full pulse"></div>
+                        <div>
+                            <p class="font-semibold text-[#3d4f45]">Production en cours...</p>
+                            <p class="text-sm text-[#5d7c69]">Lot actuel: <span id="currentProductionLot">-</span> | Total produits: <span id="totalProduced">0</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scénario Problème -->
+            <div class="bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl shadow-lg p-6 card-hover border-2 border-red-200">
+                <h2 class="text-2xl font-bold text-red-800 mb-6 flex items-center gap-3">
+                    <span class="text-3xl">⚠️</span> Scénario de Problème
+                </h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-red-700 mb-2">Type de Problème</label>
+                        <select id="problemType" class="w-full px-4 py-3 rounded-lg border-2 border-red-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                            <option value="none">✅ Aucun problème (production normale)</option>
+                            <option value="temperature">🌡️ Température trop élevée</option>
+                            <option value="weight">⚖️ Poids incorrect</option>
+                            <option value="contamination">🦠 Contamination détectée</option>
+                            <option value="maintenance">🔧 Panne machine</option>
+                            <option value="quality">📊 Qualité hors spécifications</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-red-700 mb-2">Étape où le problème se produit</label>
+                        <select id="problemStep" class="w-full px-4 py-3 rounded-lg border-2 border-red-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                            <option value="1">Étape 1: Pesage</option>
+                            <option value="2">Étape 2: Mélange</option>
+                            <option value="3">Étape 3: Broyage</option>
+                            <option value="4">Étape 4: Conditionnement</option>
+                            <option value="5">Étape 5: Stockage</option>
+                        </select>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg border-2 border-red-200">
+                        <p class="text-sm text-red-700 font-semibold mb-3">Scénarios prédéfinis pour les jurys:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="problem-btn px-3 py-2 text-xs font-semibold rounded-lg border-2 border-[#e8e0d6] bg-white hover:bg-[#f3eee8] transition" data-problem="temperature" data-step="2">🌡️ Température (Mélange)</button>
+                            <button class="problem-btn px-3 py-2 text-xs font-semibold rounded-lg border-2 border-[#e8e0d6] bg-white hover:bg-[#f3eee8] transition" data-problem="weight" data-step="1">⚖️ Poids (Pesage)</button>
+                            <button class="problem-btn px-3 py-2 text-xs font-semibold rounded-lg border-2 border-[#e8e0d6] bg-white hover:bg-[#f3eee8] transition" data-problem="maintenance" data-step="3">🔧 Panne (Broyage)</button>
+                            <button class="problem-btn px-3 py-2 text-xs font-semibold rounded-lg border-2 border-[#e8e0d6] bg-white hover:bg-[#f3eee8] transition" data-problem="quality" data-step="4">📊 Qualité (Conditionnement)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QR Code & Info Lot -->
+        <section class="grid lg:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white rounded-2xl shadow-lg p-6 card-hover lg:col-span-1">
+                <h3 class="text-lg font-semibold text-[#3d4f45] mb-4 flex items-center gap-2">
+                    <span class="text-2xl">📱</span> QR Code du Lot
+                </h3>
+                <div id="qrcode" class="flex items-center justify-center h-48 bg-[#f3eee8] rounded-lg"></div>
+                <p class="text-xs text-[#5d7c69] mt-3 text-center">Scannez pour voir les détails du lot</p>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-6 card-hover lg:col-span-2">
+                <h3 class="text-lg font-semibold text-[#3d4f45] mb-4 flex items-center gap-2">
+                    <span class="text-2xl">ℹ️</span> Informations du Lot
+                </h3>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-[#e8f0e9] rounded-lg p-4 border-l-4 border-[#5d7c69]">
+                        <p class="text-sm text-[#5d7c69]">Lot Actif</p>
+                        <p id="activeLot" class="font-bold text-[#3d4f45]">-</p>
+                    </div>
+                    <div class="bg-[#e8e0d6] rounded-lg p-4 border-l-4 border-[#8aa896]">
+                        <p class="text-sm text-[#5d7c69]">Étape en cours</p>
+                        <p id="currentStep" class="font-bold text-[#3d4f45] pulse">-</p>
+                    </div>
+                    <div class="bg-[#e8f0e9] rounded-lg p-4 border-l-4 border-[#5d7c69]">
+                        <p class="text-sm text-[#5d7c69]">Progression</p>
+                        <p id="progress" class="font-bold text-[#3d4f45]">0 / 5</p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <div class="h-3 bg-[#e8e0d6] rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-gradient-to-r from-[#8aa896] to-[#5d7c69] transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulation 2D -->
+        <section id="simulation" class="bg-white rounded-2xl shadow-lg p-6 mb-8 card-hover">
+            <h2 class="text-2xl font-bold text-[#3d4f45] mb-4 flex items-center gap-3">
+                <span class="text-3xl">🏭</span> Chaîne de Production
+            </h2>
+            <div id="simulation-container">
+                <!-- Indicateurs d'étapes -->
+                <div class="step-indicator" id="step1" style="left: 8%; background: linear-gradient(135deg, #8aa896 0%, #5d7c69 100%);" data-step="1">1</div>
+                <div class="step-indicator" id="step2" style="left: 28%; background: linear-gradient(135deg, #5d7c69 0%, #4a6657 100%);" data-step="2">2</div>
+                <div class="step-indicator" id="step3" style="left: 48%; background: linear-gradient(135deg, #8aa896 0%, #5d7c69 100%);" data-step="3">3</div>
+                <div class="step-indicator" id="step4" style="left: 68%; background: linear-gradient(135deg, #5d7c69 0%, #4a6657 100%);" data-step="4">4</div>
+                <div class="step-indicator" id="step5" style="left: 88%; background: linear-gradient(135deg, #8aa896 0%, #5d7c69 100%);" data-step="5">5</div>
+
+                <!-- Bidon animé -->
+                <div id="bidon" class="bidon" style="left: 0%; opacity: 0; top: 65%;">
+                    <img src="element (bidon).png" alt="Bidon">
+                </div>
+            </div>
+        </section>
+
+        <!-- Contrôle Qualité par Étape -->
+        <section id="controle-qualite" class="bg-white rounded-2xl shadow-lg p-6 mb-8 card-hover">
+            <h2 class="text-2xl font-bold text-[#3d4f45] mb-6 flex items-center gap-3">
+                <span class="text-3xl">⚙️</span> Contrôle Qualité - Points Critiques
+            </h2>
+            <div class="grid md:grid-cols-5 gap-4">
+                <div class="bg-[#f3eee8] rounded-xl p-4 border-2 border-[#e8e0d6]">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-2xl">⚖️</span>
+                        <h3 class="font-bold text-[#3d4f45]">1. Pesage</h3>
+                    </div>
+                    <div id="control1" class="mt-3 p-2 bg-[#e8e0d6] rounded text-center text-xs font-semibold">
+                        En attente...
+                    </div>
+                </div>
+                <div class="bg-[#f3eee8] rounded-xl p-4 border-2 border-[#e8e0d6]">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-2xl">🔄</span>
+                        <h3 class="font-bold text-[#3d4f45]">2. Mélange</h3>
+                    </div>
+                    <div id="control2" class="mt-3 p-2 bg-[#e8e0d6] rounded text-center text-xs font-semibold">
+                        En attente...
+                    </div>
+                </div>
+                <div class="bg-[#f3eee8] rounded-xl p-4 border-2 border-[#e8e0d6]">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-2xl">🎨</span>
+                        <h3 class="font-bold text-[#3d4f45]">3. Broyage</h3>
+                    </div>
+                    <div id="control3" class="mt-3 p-2 bg-[#e8e0d6] rounded text-center text-xs font-semibold">
+                        En attente...
+                    </div>
+                </div>
+                <div class="bg-[#f3eee8] rounded-xl p-4 border-2 border-[#e8e0d6]">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-2xl">📦</span>
+                        <h3 class="font-bold text-[#3d4f45]">4. Cond.</h3>
+                    </div>
+                    <div id="control4" class="mt-3 p-2 bg-[#e8e0d6] rounded text-center text-xs font-semibold">
+                        En attente...
+                    </div>
+                </div>
+                <div class="bg-[#f3eee8] rounded-xl p-4 border-2 border-[#e8e0d6]">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-2xl">🏗️</span>
+                        <h3 class="font-bold text-[#3d4f45]">5. Stock.</h3>
+                    </div>
+                    <div id="control5" class="mt-3 p-2 bg-[#e8e0d6] rounded text-center text-xs font-semibold">
+                        En attente...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Étapes de Production -->
+        <section id="etapes" class="bg-white rounded-2xl shadow-lg p-6 mb-8 card-hover">
+            <h2 class="text-2xl font-bold text-[#3d4f45] mb-6 flex items-center gap-3">
+                <span class="text-3xl">📋</span> Étapes de Production
+            </h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+                <div id="card1" class="bg-[#f3eee8] rounded-lg p-4 text-center transition">
+                    <div class="text-3xl mb-2">⚖️</div>
+                    <div class="font-semibold text-[#3d4f45]">1. Pesage</div>
+                    <div id="status1" class="text-sm text-[#5d7c69] mt-1">En attente</div>
+                </div>
+                <div id="card2" class="bg-[#f3eee8] rounded-lg p-4 text-center transition">
+                    <div class="text-3xl mb-2">🔄</div>
+                    <div class="font-semibold text-[#3d4f45]">2. Mélange</div>
+                    <div id="status2" class="text-sm text-[#5d7c69] mt-1">En attente</div>
+                </div>
+                <div id="card3" class="bg-[#f3eee8] rounded-lg p-4 text-center transition">
+                    <div class="text-3xl mb-2">🎨</div>
+                    <div class="font-semibold text-[#3d4f45]">3. Broyage</div>
+                    <div id="status3" class="text-sm text-[#5d7c69] mt-1">En attente</div>
+                </div>
+                <div id="card4" class="bg-[#f3eee8] rounded-lg p-4 text-center transition">
+                    <div class="text-3xl mb-2">📦</div>
+                    <div class="font-semibold text-[#3d4f45]">4. Condition.</div>
+                    <div id="status4" class="text-sm text-[#5d7c69] mt-1">En attente</div>
+                </div>
+                <div id="card5" class="bg-[#f3eee8] rounded-lg p-4 text-center transition">
+                    <div class="text-3xl mb-2">🏗️</div>
+                    <div class="font-semibold text-[#3d4f45]">5. Stockage</div>
+                    <div id="status5" class="text-sm text-[#5d7c69] mt-1">En attente</div>
+                </div>
+            </div>
+
+            <div id="stepDetails" class="p-6 bg-gradient-to-r from-[#f3eee8] to-[#e8e0d6] rounded-xl border border-[#e8e0d6]">
+                <p class="text-center text-[#5d7c69] text-lg">Lancez la simulation pour commencer!</p>
+            </div>
+        </section>
+
+        <!-- Historique des Lots -->
+        <section id="historique" class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+            <h2 class="text-2xl font-bold text-[#3d4f45] mb-6 flex items-center gap-3">
+                <span class="text-3xl">📊</span> Historique des Lots
+            </h2>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-[#f3eee8]">
+                            <th class="px-4 py-3 text-left font-semibold text-[#5d7c69]">Lot</th>
+                            <th class="px-4 py-3 text-left font-semibold text-[#5d7c69]">Type</th>
+                            <th class="px-4 py-3 text-left font-semibold text-[#5d7c69]">Quantité</th>
+                            <th class="px-4 py-3 text-left font-semibold text-[#5d7c69]">Étapes</th>
+                            <th class="px-4 py-3 text-left font-semibold text-[#5d7c69]">Statut</th>
+                            <th class="px-4 py-3 text-left font-semibold text-[#5d7c69]">Heure Fin</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTable"></tbody>
+                </table>
+            </div>
+            <div class="flex gap-4 mt-4 flex-wrap">
+                <button id="btnExportJSON" class="px-4 py-2 text-sm text-white bg-gradient-to-r from-[#5d7c69] to-[#4a6657] hover:from-[#4a6657] hover:to-[#3d4f45] rounded transition shadow">
+                    📥 Exporter JSON
+                </button>
+                <button id="btnExportCSV" class="px-4 py-2 text-sm text-white bg-gradient-to-r from-[#8aa896] to-[#5d7c69] hover:from-[#5d7c69] hover:to-[#4a6657] rounded transition shadow">
+                    📊 Exporter CSV
+                </button>
+                <button id="btnClearHistory" class="px-4 py-2 text-sm text-red-600 hover:bg-red-50 rounded transition">
+                    🗑️ Effacer l'historique
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#4a6657] text-[#e6f0e9] py-6 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-sm">ENAP Oued-Smar &copy; 2026 - Hackathon AEC 2026</p>
+            <p class="text-xs text-[#b8c9c1] mt-2">Simulation de traçabilité lot avec QR Code dynamique</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentLot = null;
+        let simulationInterval = null;
+        let currentStepIndex = 0;
+        let isProductionRunning = false;
+        let lotCounter = 1;
+        let producedLots = [];
+        let isLotRejected = false;
+        const stepPositions = [7, 27, 47, 67, 87];
+        const stepNames = ['Pesage', 'Mélange', 'Broyage', 'Conditionnement', 'Stockage'];
+        const stepIcons = ['⚖️', '🔄', '🎨', '📦', '🏗️'];
+        const stepColors = ['#8aa896', '#5d7c69', '#8aa896', '#5d7c69', '#8aa896'];
+        const problemDescriptions = {
+            temperature: 'Température trop élevée détectée',
+            weight: 'Poids incorrect - hors tolérance',
+            contamination: 'Contamination détectée dans le produit',
+            maintenance: 'Panne machine - maintenance requise',
+            quality: 'Qualité hors spécifications'
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadHistory();
+            generateLotNumber();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            document.querySelectorAll('.problem-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const problem = btn.dataset.problem;
+                    const step = btn.dataset.step;
+                    document.getElementById('problemType').value = problem;
+                    document.getElementById('problemStep').value = step;
+                    document.querySelectorAll('.problem-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+            });
+        }
+
+        function generateLotNumber() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const num = String(lotCounter++).padStart(3, '0');
+            return `LOT-${year}-${month}-${num}`;
+        }
+
+        document.getElementById('btnStart').addEventListener('click', () => {
+            if (isProductionRunning) return;
+            isProductionRunning = true;
+            const paintType = document.getElementById('paintType').value;
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const speed = parseInt(document.getElementById('speed').value);
+
+            document.getElementById('btnStart').disabled = true;
+            document.getElementById('btnStart').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('btnStop').disabled = false;
+            document.getElementById('btnStop').classList.remove('opacity-50', 'cursor-not-allowed');
+            document.getElementById('productionStatus').classList.remove('hidden');
+
+            startNextLot(paintType, quantity, speed);
+        });
+
+        function startNextLot(paintType, quantity, speed) {
+            const lotNumber = document.getElementById('lotNumber').value || generateLotNumber();
+            currentLot = {
+                id: lotNumber,
+                type: paintType,
+                quantity: quantity,
+                createdAt: new Date().toISOString(),
+                steps: {
+                    pesage: { completed: false, completedAt: null, parameters: {}, hasError: false },
+                    melange: { completed: false, completedAt: null, parameters: {}, hasError: false },
+                    broyage: { completed: false, completedAt: null, parameters: {}, hasError: false },
+                    conditionnement: { completed: false, completedAt: null, parameters: {}, hasError: false },
+                    stockage: { completed: false, completedAt: null, parameters: {}, hasError: false }
+                },
+                completedSteps: 0,
+                finishedAt: null,
+                hasError: false,
+                errorStep: null,
+                errorType: null
+            };
+
+            currentStepIndex = 0;
+            updateUI();
+            generateQRCode();
+            document.getElementById('currentProductionLot').textContent = lotNumber;
+
+            const bidon = document.getElementById('bidon');
+            bidon.style.opacity = '0';
+            bidon.style.left = '0%';
+            bidon.classList.remove('rejected', 'shake');
+
+            setTimeout(() => {
+                bidon.style.opacity = '1';
+                bidon.style.left = stepPositions[0] + '%';
+            }, 300);
+
+            simulationInterval = setInterval(() => {
+                if (currentStepIndex < 5 && !isLotRejected) {
+                    const problemType = document.getElementById('problemType').value;
+                    const problemStep = parseInt(document.getElementById('problemStep').value);
+                    const hasError = problemType !== 'none' && (currentStepIndex + 1) === problemStep;
+
+                    if (hasError) {
+                        completeStepWithError(currentStepIndex, problemType);
+                    } else {
+                        completeStep(currentStepIndex);
+                    }
+
+                    moveBidon(currentStepIndex);
+                    updateStepIndicator(currentStepIndex, hasError);
+                    currentStepIndex++;
+                    updateProgress(currentStepIndex, hasError);
+                    updateUI();
+                    generateQRCode();
+
+                    if (hasError) {
+                        isLotRejected = true;
+                        stopSimulation();
+                        finishLotWithError();
+                        return;
+                    }
+
+                    if (currentStepIndex >= 5) {
+                        stopSimulation();
+                        finishLot(speed, paintType, quantity);
+                        return;
+                    }
+                }
+            }, speed);
+        }
+
+        function stopSimulation() {
+            if (simulationInterval) {
+                clearInterval(simulationInterval);
+                simulationInterval = null;
+            }
+        }
+
+        document.getElementById('btnStop').addEventListener('click', () => {
+            isProductionRunning = false;
+            stopSimulation();
+            document.getElementById('btnStart').disabled = false;
+            document.getElementById('btnStart').classList.remove('opacity-50', 'cursor-not-allowed');
+            document.getElementById('btnStop').disabled = true;
+            document.getElementById('btnStop').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('productionStatus').classList.add('hidden');
+            if (currentLot && currentLot.completedSteps > 0 && !currentLot.finishedAt) {
+                currentLot.finishedAt = new Date().toISOString();
+                saveToHistory(currentLot);
+            }
+        });
+
+        function completeStep(index) {
+            const stepKeys = ['pesage', 'melange', 'broyage', 'conditionnement', 'stockage'];
+            const stepKey = stepKeys[index];
+            currentLot.steps[stepKey].completed = true;
+            currentLot.steps[stepKey].completedAt = new Date().toISOString();
+            currentLot.steps[stepKey].parameters = generateParameters(index, false);
+            currentLot.steps[stepKey].hasError = false;
+            currentLot.completedSteps = index + 1;
+            updateQualityControl(index + 1, { passed: true, issue: null });
+        }
+
+        function completeStepWithError(index, errorType) {
+            const stepKeys = ['pesage', 'melange', 'broyage', 'conditionnement', 'stockage'];
+            const stepKey = stepKeys[index];
+            currentLot.steps[stepKey].completed = false;
+            currentLot.steps[stepKey].completedAt = new Date().toISOString();
+            currentLot.steps[stepKey].parameters = generateParameters(index, true, errorType);
+            currentLot.steps[stepKey].hasError = true;
+            currentLot.steps[stepKey].errorType = errorType;
+            currentLot.hasError = true;
+            currentLot.errorStep = stepKey;
+            currentLot.errorType = errorType;
+            currentLot.completedSteps = index;
+            updateQualityControl(index + 1, { passed: false, issue: problemDescriptions[errorType] });
+        }
+
+        function generateParameters(index, hasError, errorType) {
+            const params = {};
+            switch(index) {
+                case 0:
+                    params.temperature = hasError && errorType === 'temperature' ? '120°C' : (20 + Math.random() * 10).toFixed(1) + '°C';
+                    params.duree = (5 + Math.random() * 5).toFixed(0) + ' min';
+                    params.operateur = 'OP-' + String(Math.floor(Math.random() * 99)).padStart(2, '0');
+                    break;
+                case 1:
+                    params.viscosite = (1000 + Math.random() * 2000).toFixed(0) + ' cP';
+                    params.ph = (6.5 + Math.random() * 2).toFixed(1);
+                    params.temperature = hasError && errorType === 'temperature' ? '120°C' : (40 + Math.random() * 20).toFixed(1) + '°C';
+                    break;
+                case 2:
+                    params.finesse = (10 + Math.random() * 20).toFixed(1) + ' µm';
+                    params.debit = (50 + Math.floor(Math.random() * 100)) + ' kg/h';
+                    params.pressure = (2 + Math.random() * 3).toFixed(1) + ' bar';
+                    break;
+                case 3:
+                    params.remplissage = (95 + Math.random() * 5).toFixed(1) + '%';
+                    params.cadence = (20 + Math.floor(Math.random() * 30)) + ' un/min';
+                    params.niveau = (98 + Math.random() * 2).toFixed(1) + '%';
+                    break;
+                case 4:
+                    params.temperature = (15 + Math.random() * 10).toFixed(1) + '°C';
+                    params.humidite = (40 + Math.random() * 20).toFixed(0) + '%';
+                    params.emplacement = 'Z-' + String.fromCharCode(65 + Math.floor(Math.random() * 5)) + '-' + Math.floor(Math.random() * 99);
+                    break;
+            }
+            return params;
+        }
+
+        function updateQualityControl(stepNum, qualityCheck) {
+            const controlEl = document.getElementById(`control${stepNum}`);
+            if (!controlEl) return;
+            if (qualityCheck.passed) {
+                controlEl.className = 'mt-3 p-2 bg-[#e8f0e9] border-2 border-[#5d7c69] rounded text-center text-xs font-semibold text-[#3d4f45]';
+                controlEl.innerHTML = '✅ CONFORME';
+            } else {
+                controlEl.className = 'mt-3 p-2 bg-red-100 border-2 border-red-500 rounded text-center text-xs font-semibold text-red-700';
+                controlEl.innerHTML = `❗ ${qualityCheck.issue || 'NON CONFORME'}`;
+            }
+        }
+
+        function resetQualityControls() {
+            for (let i = 1; i <= 5; i++) {
+                const controlEl = document.getElementById(`control${i}`);
+                if (controlEl) {
+                    controlEl.className = 'mt-3 p-2 bg-[#e8e0d6] rounded text-center text-xs font-semibold';
+                    controlEl.textContent = 'En attente...';
+                }
+            }
+        }
+
+        function moveBidon(index) {
+            const bidon = document.getElementById('bidon');
+            bidon.style.left = stepPositions[index] + '%';
+        }
+
+        function updateStepIndicator(index, hasError) {
+            for (let i = 1; i <= 5; i++) {
+                const indicator = document.getElementById(`step${i}`);
+                indicator.classList.remove('active', 'completed', 'rejected');
+                if (i <= index + 1) {
+                    if (i === index + 1 && hasError) {
+                        indicator.classList.add('rejected');
+                    } else {
+                        indicator.classList.add('completed');
+                    }
+                }
+            }
+            const currentIndicator = document.getElementById(`step${index + 1}`);
+            currentIndicator.classList.add('active');
+            if (hasError) {
+                const bidon = document.getElementById('bidon');
+                bidon.classList.add('rejected', 'shake');
+            }
+        }
+
+        function updateProgress(completedCount, hasError) {
+            const percent = Math.round((completedCount / 5) * 100);
+            document.getElementById('progressBar').style.width = `${percent}%`;
+            document.getElementById('progress').textContent = `${completedCount} / 5`;
+            if (hasError) {
+                document.getElementById('progressBar').style.background = 'linear-gradient(to right, #ef4444, #dc2626)';
+            } else {
+                document.getElementById('progressBar').style.background = 'linear-gradient(to right, #8aa896, #5d7c69)';
+            }
+        }
+
+        function finishLot(speed, paintType, quantity) {
+            currentLot.finishedAt = new Date().toISOString();
+            currentLot.status = 'conforme';
+            saveToHistory(currentLot);
+            producedLots.push(currentLot);
+            document.getElementById('totalProduced').textContent = producedLots.length;
+
+            const bidon = document.getElementById('bidon');
+            bidon.style.transform = 'scale(1.1)';
+
+            setTimeout(() => {
+                bidon.style.transform = 'scale(1)';
+                bidon.style.opacity = '0';
+                bidon.style.left = '100%';
+                if (isProductionRunning) {
+                    isLotRejected = false;
+                    setTimeout(() => {
+                        startNextLot(paintType, quantity, speed);
+                    }, 800);
+                }
+            }, 500);
+        }
+
+        function finishLotWithError() {
+            currentLot.finishedAt = new Date().toISOString();
+            currentLot.status = 'non_conforme';
+            saveToHistory(currentLot);
+            isProductionRunning = false;
+            document.getElementById('btnStart').disabled = false;
+            document.getElementById('btnStart').classList.remove('opacity-50', 'cursor-not-allowed');
+            document.getElementById('btnStop').disabled = true;
+            document.getElementById('btnStop').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('productionStatus').classList.add('hidden');
+        }
+
+        function updateUI() {
+            if (!currentLot) return;
+            document.getElementById('activeLot').textContent = `${currentLot.id} | ${currentLot.type} | ${currentLot.quantity}kg`;
+            document.getElementById('currentStep').textContent = currentStepIndex < 5 ? `${currentStepIndex + 1}. ${stepNames[currentStepIndex]}` : 'Terminé';
+            
+            const stepKeys = ['pesage', 'melange', 'broyage', 'conditionnement', 'stockage'];
+            for (let i = 0; i < 5; i++) {
+                const card = document.getElementById(`card${i + 1}`);
+                const status = document.getElementById(`status${i + 1}`);
+                card.className = 'bg-[#f3eee8] rounded-lg p-4 text-center transition';
+
+                if (currentLot.steps[stepKeys[i]].hasError) {
+                    card.classList.add('step-error');
+                    status.innerHTML = `❌ ${currentLot.steps[stepKeys[i]].errorType ? problemDescriptions[currentLot.steps[stepKeys[i]].errorType] : 'Erreur'}`;
+                    status.classList.remove('text-[#5d7c69]', 'text-[#5d7c69]');
+                    status.classList.add('text-red-700', 'font-semibold');
+                } else if (currentLot.steps[stepKeys[i]].completed) {
+                    card.classList.add('step-completed');
+                    status.innerHTML = `✅ ${currentLot.steps[stepKeys[i]].completedAt ? new Date(currentLot.steps[stepKeys[i]].completedAt).toLocaleTimeString() : ''}`;
+                    status.classList.remove('text-[#5d7c69]', 'text-red-700');
+                    status.classList.add('text-[#5d7c69]', 'font-semibold');
+                } else if (i === currentStepIndex && !currentLot.finishedAt) {
+                    card.classList.add('step-active');
+                    status.innerHTML = '⏳ En cours...';
+                    status.classList.remove('text-[#5d7c69]', 'text-[#5d7c69]', 'text-red-700');
+                    status.classList.add('text-[#3d4f45]', 'font-semibold', 'pulse');
+                } else {
+                    status.textContent = 'En attente';
+                    status.classList.remove('text-[#5d7c69]', 'text-red-700', 'font-semibold', 'pulse');
+                    status.classList.add('text-[#5d7c69]');
+                }
+            }
+
+            updateStepDetails();
+        }
+
+        function updateStepDetails() {
+            const detailsDiv = document.getElementById('stepDetails');
+            if (!currentLot) {
+                detailsDiv.innerHTML = '<p class="text-center text-[#5d7c69] text-lg">Lancez la simulation pour commencer!</p>';
+                return;
+            }
+
+            let html = `<h4 class="font-bold text-xl text-[#3d4f45] mb-4">${currentLot.id} - ${currentLot.type} (${currentLot.quantity} kg)</h4>`;
+            
+            if (currentLot.hasError) {
+                html += `<div class="p-4 bg-red-100 border-2 border-red-300 rounded-xl mb-4">
+                    <h5 class="font-bold text-red-800 text-lg flex items-center gap-2">
+                        <span class="text-2xl">⚠️</span>
+                        PROBLÈME DÉTECTÉ: ${problemDescriptions[currentLot.errorType]}
+                    </h5>
+                    <p class="text-red-700 mt-2">Étape concernée: ${stepIcons[stepNames.indexOf(currentLot.errorStep)]} ${currentLot.errorStep}</p>
+                </div>`;
+            }
+            
+            html += `<div class="grid md:grid-cols-5 gap-4">`;
+            const stepKeys = ['pesage', 'melange', 'broyage', 'conditionnement', 'stockage'];
+            
+            stepKeys.forEach((stepKey, index) => {
+                const data = currentLot.steps[stepKey];
+                let bg, textColor;
+                if (data.hasError) {
+                    bg = 'bg-red-50 border-red-300';
+                    textColor = 'text-red-700';
+                } else if (data.completed) {
+                    bg = 'bg-[#e8f0e9] border-[#8aa896]';
+                    textColor = 'text-[#3d4f45]';
+                } else {
+                    bg = 'bg-[#f3eee8] border-[#e8e0d6]';
+                    textColor = 'text-[#5d7c69]';
+                }
+                
+                html += `<div class="p-4 ${bg} rounded-xl border-2">
+                    <h6 class="font-bold ${textColor} mb-2 flex items-center gap-2">
+                        <span>${stepIcons[index]}</span> ${stepNames[index]}
+                    </h6>`;
+                
+                if (data.completed || data.hasError) {
+                    html += `<div class="text-xs space-y-1 ${textColor}">`;
+                    for (const [key, value] of Object.entries(data.parameters)) {
+                        html += `<div><span class="font-semibold">${key}:</span> ${value}</div>`;
+                    }
+                    html += '</div>';
+                } else {
+                    html += `<p class="text-xs ${textColor}">En attente...</p>`;
+                }
+                
+                html += '</div>';
+            });
+            
+            html += '</div>';
+            detailsDiv.innerHTML = html;
+        }
+
+        function generateQRCode() {
+            const qrcodeDiv = document.getElementById('qrcode');
+            qrcodeDiv.innerHTML = '';
+            if (currentLot) {
+                const qrData = JSON.stringify({
+                    lot: currentLot.id,
+                    type: currentLot.type,
+                    quantity: currentLot.quantity,
+                    createdAt: currentLot.createdAt,
+                    status: currentLot.status || 'en_cours',
+                    steps: currentLot.completedSteps
+                });
+                new QRCode(qrcodeDiv, {
+                    text: qrData,
+                    width: 150,
+                    height: 150,
+                    colorDark: '#3d4f45',
+                    colorLight: '#f3eee8',
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            }
+        }
+
+        function saveToHistory(lot) {
+            let history = JSON.parse(localStorage.getItem('lotHistory') || '[]');
+            history.unshift(lot);
+            history = history.slice(0, 50);
+            localStorage.setItem('lotHistory', JSON.stringify(history));
+            renderHistory();
+        }
+
+        function loadHistory() {
+            const history = JSON.parse(localStorage.getItem('lotHistory') || '[]');
+            producedLots = history;
+            document.getElementById('totalProduced').textContent = history.length;
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const history = JSON.parse(localStorage.getItem('lotHistory') || '[]');
+            const tbody = document.getElementById('historyTable');
+            tbody.innerHTML = history.map(lot => {
+                const statusBadge = lot.status === 'conforme' 
+                    ? '<span class="px-2 py-1 bg-[#e8f0e9] text-[#3d4f45] text-xs font-semibold rounded">✅ CONFORME</span>'
+                    : lot.status === 'non_conforme'
+                    ? '<span class="px-2 py-1 bg-red-100 text-red-700 text-xs font-semibold rounded">❌ NON CONFORME</span>'
+                    : '<span class="px-2 py-1 bg-[#e8e0d6] text-[#5d7c69] text-xs font-semibold rounded">⏸️ INTERROMPU</span>';
+                
+                return `<tr class="border-b border-[#e8e0d6]">
+                    <td class="px-4 py-3 font-semibold text-[#3d4f45]">${lot.id}</td>
+                    <td class="px-4 py-3 text-[#5d7c69]">${lot.type}</td>
+                    <td class="px-4 py-3 text-[#5d7c69]">${lot.quantity} kg</td>
+                    <td class="px-4 py-3 text-[#5d7c69]">${lot.completedSteps}/5</td>
+                    <td class="px-4 py-3">${statusBadge}</td>
+                    <td class="px-4 py-3 text-[#5d7c69] text-sm">${lot.finishedAt ? new Date(lot.finishedAt).toLocaleString() : '-'}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        document.getElementById('btnReset').addEventListener('click', () => {
+            isProductionRunning = false;
+            isLotRejected = false;
+            currentLot = null;
+            currentStepIndex = 0;
+            stopSimulation();
+            resetQualityControls();
+            
+            document.getElementById('btnStart').disabled = false;
+            document.getElementById('btnStart').classList.remove('opacity-50', 'cursor-not-allowed');
+            document.getElementById('btnStop').disabled = true;
+            document.getElementById('btnStop').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('productionStatus').classList.add('hidden');
+            document.getElementById('stepDetails').innerHTML = '<p class="text-center text-[#5d7c69] text-lg">Lancez la simulation pour commencer!</p>';
+            document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('progress').textContent = '0 / 5';
+            document.getElementById('qrcode').innerHTML = '';
+            
+            for (let i = 1; i <= 5; i++) {
+                const indicator = document.getElementById(`step${i}`);
+                indicator.classList.remove('active', 'completed', 'rejected');
+            }
+            
+            const bidon = document.getElementById('bidon');
+            bidon.style.opacity = '0';
+            bidon.style.left = '0%';
+            bidon.classList.remove('rejected', 'shake');
+            
+            document.getElementById('lotNumber').value = generateLotNumber();
+            updateUI();
+        });
+
+        document.getElementById('btnExportJSON').addEventListener('click', () => {
+            const history = JSON.parse(localStorage.getItem('lotHistory') || '[]');
+            const blob = new Blob([JSON.stringify(history, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `historique-lots-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        document.getElementById('btnExportCSV').addEventListener('click', () => {
+            const history = JSON.parse(localStorage.getItem('lotHistory') || '[]');
+            const headers = ['Lot', 'Type', 'Quantité', 'Étapes', 'Statut', 'Heure Création', 'Heure Fin'];
+            const csv = [headers.join(',')].concat(history.map(lot => [
+                lot.id,
+                lot.type,
+                lot.quantity,
+                lot.completedSteps + '/5',
+                lot.status || 'interrompu',
+                lot.createdAt,
+                lot.finishedAt || ''
+            ].join(','))).join('\n');
+            
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `historique-lots-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        document.getElementById('btnClearHistory').addEventListener('click', () => {
+            if (confirm('Êtes-vous sûr de vouloir effacer l\'historique?')) {
+                localStorage.removeItem('lotHistory');
+                producedLots = [];
+                document.getElementById('totalProduced').textContent = '0';
+                renderHistory();
+            }
+        });
+    </script>
+</body>
+</html>

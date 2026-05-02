@@ -1,0 +1,202 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problèmes & Solutions - ENAP Oued-Smar Industrie 4.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #FFF8E1; }
+        .gradient-bg { background: linear-gradient(135deg, #1F1F1F 0%, #1F1F1F 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(19,136,228,0.15); }
+        .nav-active { color: #FFC015 !important; border-bottom: 3px solid #FFC015; }
+        .theme-accent { background-color: #1388E4; color: #ffffff; }
+        .theme-accent-light { background-color: #1388E4; }
+        .theme-cream { background-color: #FFF8E1; }
+        .theme-cream-dark { background-color: #FFF8E1; }
+    </style>
+</head>
+<body class="bg-[#FFF8E1] text-[#000000]">
+    <header class="gradient-bg text-white py-6 px-6 sticky top-0 z-50 shadow-xl">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <a href="index.html" class="flex items-center gap-3">
+                        <img src="enap-logo.png" alt="ENAP Logo" class="h-16 w-auto">
+                        <div class="ml-2">
+                            <h1 class="text-xl font-bold">ENAP Oued-Smar - Industrie 4.0</h1>
+                            <p class="text-xs text-[#FFF8E1]">Hackathon AEC 2026</p>
+                        </div>
+                    </a>
+                </div>
+                <nav class="hidden md:flex items-center gap-6">
+                    <a href="index.html" class="text-sm text-[#FFF8E1] hover:text-[#FFC015] transition">Accueil</a>
+                    <a href="problemes-solutions.html" class="text-sm text-[#FFF8E1] hover:text-[#FFC015] transition nav-active">Problèmes & Solutions</a>
+                    <a href="solutions-appliquees.html" class="text-sm text-[#FFF8E1] hover:text-[#FFC015] transition">Solutions Mises en Œuvre</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        <h2 class="text-3xl font-bold text-[#000000] mb-4 flex items-center gap-3">
+            <span class="w-10 h-10 bg-[#FFC015] text-black rounded-xl flex items-center justify-center text-xl">⚠️</span>
+            Problèmes & Solutions
+        </h2>
+        <p class="text-[#5d7c69] mb-10">Deux catégories de problèmes : ceux liés à l'Industrie 4.0 (transformation digitale) et les autres problèmes opérationnels.</p>
+
+        <div class="mb-12">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-3 h-12 bg-gradient-to-b from-[#5d7c69] to-[#8aa896] rounded-full"></div>
+                <h3 class="text-2xl font-bold text-[#000000]">Problèmes liés à l'Industrie 4.0</h3>
+            </div>
+
+            <div class="grid gap-6">
+                
+                <a href="02-probleme-1-donnees.html" class="card-hover bg-white p-6 rounded-2xl shadow-lg border border-[#e8e0d6] block hover:border-[#5d7c69]">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-[#8aa896] text-black rounded-xl flex items-center justify-center text-2xl flex-shrink-0">📊</div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-[#000000] mb-2">Problème 1: Aucune Donnée Numérique de Production</h4>
+                            <p class="text-sm text-[#5d7c69] mb-3">Toutes les données de production sur papier uniquement. Fiches de suivi manuelles, quantités et paramètres saisis à la main.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-red-100 text-red-600 text-xs font-semibold rounded-full">Priorité: 🔴 CRITIQUE</span>
+                                <span class="px-3 py-1 bg-[#FFF8E1] text-[#5d7c69] text-xs font-semibold rounded-full">Impact: Pilotage impossible</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="03-probleme-2-interconnexion.html" class="card-hover bg-white p-6 rounded-2xl shadow-lg border border-[#e8e0d6] block hover:border-[#5d7c69]">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-[#8aa896] text-black rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🔗</div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-[#000000] mb-2">Problème 2: Machines en Îlots (Pas d'Interconnexion)</h4>
+                            <p class="text-sm text-[#5d7c69] mb-3">Chaque salle de contrôle fonctionne de manière isolée. Aucune communication entre ateliers. SCADA Movicon par îlot seulement.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-red-100 text-red-600 text-xs font-semibold rounded-full">Priorité: 🔴 CRITIQUE</span>
+                                <span class="px-3 py-1 bg-[#FFF8E1] text-[#5d7c69] text-xs font-semibold rounded-full">Impact: Pas de vision globale</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="04-probleme-3-pesage.html" class="card-hover bg-white p-6 rounded-2xl shadow-lg border border-[#e8e0d6] block hover:border-[#5d7c69]">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-[#8aa896] text-black rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🏭</div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-[#000000] mb-2">Problème 3: Pesage Entièrement Manuel</h4>
+                            <p class="text-sm text-[#5d7c69] mb-3">Pesage sur buffet de pesage manuel. Aucune interface de guidage visuel. Aucune validation automatique des doses.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-red-100 text-red-600 text-xs font-semibold rounded-full">Priorité: 🔴 CRITIQUE</span>
+                                <span class="px-3 py-1 bg-[#FFF8E1] text-[#5d7c69] text-xs font-semibold rounded-full">Impact: Risque erreur humaine</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="05-probleme-4-tracabilite.html" class="card-hover bg-white p-6 rounded-2xl shadow-lg border border-[#e8e0d6] block hover:border-[#5d7c69]">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-[#8aa896] text-black rounded-xl flex items-center justify-center text-2xl flex-shrink-0">📦</div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-[#000000] mb-2">Problème 4: Aucune Traçabilité Bout-en-Bout</h4>
+                            <p class="text-sm text-[#5d7c69] mb-3">Aucun système de traçabilité des lots. Impossible de suivre un lot depuis la matière première jusqu'au produit fini.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-red-100 text-red-600 text-xs font-semibold rounded-full">Priorité: 🔴 CRITIQUE</span>
+                                <span class="px-3 py-1 bg-[#FFF8E1] text-[#5d7c69] text-xs font-semibold rounded-full">Impact: Rappels difficiles</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="06-probleme-5-maintenance.html" class="card-hover bg-white p-6 rounded-2xl shadow-lg border border-[#e8e0d6] block hover:border-[#5d7c69]">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-[#8aa896] text-black rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🔧</div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-[#000000] mb-2">Problème 5: Maintenance Corrective + Risque Obsolescence</h4>
+                            <p class="text-sm text-[#5d7c69] mb-3">Maintenance mixte (préventive + corrective). Forte dépendance aux fournisseurs étrangers pour les pièces critiques.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-amber-100 text-amber-600 text-xs font-semibold rounded-full">Priorité: 🟡 ÉLEVÉE</span>
+                                <span class="px-3 py-1 bg-[#FFF8E1] text-[#5d7c69] text-xs font-semibold rounded-full">Impact: Downtime imprévu</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+        <div class="mb-12">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-3 h-12 bg-gradient-to-b from-[#8aa896] to-[#e8e0d6] rounded-full"></div>
+                <h3 class="text-2xl font-bold text-[#000000]">Autres Problèmes Opérationnels</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                
+                <div class="card-hover bg-white p-6 rounded-2xl shadow-lg border border-[#e8e0d6]">
+                    <h4 class="text-lg font-bold text-[#000000] mb-3 flex items-center gap-2">
+                        <span class="text-xl">🛢️</span>
+                        Gestion des Stocks de Matières Premières
+                    </h4>
+                    <p class="text-sm text-[#5d7c69] mb-4">Gestion manuelle des stocks, sans système de réapprovisionnement automatique. Risque de rupture ou surstockage.</p>
+                    <div class="p-4 bg-[#e8f0e9] rounded-xl border border-[#8aa896]">
+                        <h5 class="font-semibold text-[#000000] text-sm mb-2">Solution Proposée</h5>
+                        <p class="text-xs text-[#5d7c69]">Système WMS (Warehouse Management System) intégré à l'ERP, avec capteurs de niveau pour les silos et réapprovisionnement automatique.</p>
+                    </div>
+                </div>
+
+                <div class="card-hover bg-white p-6 rounded-2xl shadow-lg border border-[#e8e0d6]">
+                    <h4 class="text-lg font-bold text-[#000000] mb-3 flex items-center gap-2">
+                        <span class="text-xl">🌡️</span>
+                        Contrôle Qualité des Produits Finis
+                    </h4>
+                    <p class="text-sm text-[#5d7c69] mb-4">Contrôle qualité partiellement manuel, sans traçabilité complète des résultats de tests. Risque de non-conformité.</p>
+                    <div class="p-4 bg-[#e8f0e9] rounded-xl border border-[#8aa896]">
+                        <h5 class="font-semibold text-[#000000] text-sm mb-2">Solution Proposée</h5>
+                        <p class="text-xs text-[#5d7c69]">LIMS (Laboratory Information Management System) pour digitaliser les résultats de tests et intégrer avec la traçabilité lot.</p>
+                    </div>
+                </div>
+
+                <div class="card-hover bg-white p-6 rounded-2xl shadow-lg border border-[#e8e0d6]">
+                    <h4 class="text-lg font-bold text-[#000000] mb-3 flex items-center gap-2">
+                        <span class="text-xl">👥</span>
+                        Formation des Opérateurs
+                    </h4>
+                    <p class="text-sm text-[#5d7c69] mb-4">Formation essentiellement pratique et orale, sans documentation digitale standardisée. Risque de perte de savoir-faire.</p>
+                    <div class="p-4 bg-[#e8f0e9] rounded-xl border border-[#8aa896]">
+                        <h5 class="font-semibold text-[#000000] text-sm mb-2">Solution Proposée</h5>
+                        <p class="text-xs text-[#5d7c69]">Plateforme LMS (Learning Management System) avec formations digitales, SOP interactifs et quiz de validation.</p>
+                    </div>
+                </div>
+
+                <div class="card-hover bg-white p-6 rounded-2xl shadow-lg border border-[#e8e0d6]">
+                    <h4 class="text-lg font-bold text-[#000000] mb-3 flex items-center gap-2">
+                        <span class="text-xl">💧</span>
+                        Gestion des Déchets et Effluents
+                    </h4>
+                    <p class="text-sm text-[#5d7c69] mb-4">Suivi des déchets partiellement manuel, sans optimisation des flux. Risque de non-conformité environnementale.</p>
+                    <div class="p-4 bg-[#e8f0e9] rounded-xl border border-[#8aa896]">
+                        <h5 class="font-semibold text-[#000000] text-sm mb-2">Solution Proposée</h5>
+                        <p class="text-xs text-[#5d7c69]">Module environnemental intégré à l'ERP, avec suivi des déchets, optimisation du recyclage et conformité réglementaire.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-[#4a6657] text-[#e6f0e9] py-6 px-6 mt-12">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-sm">Rapport Hackathon AEC 2026 - ENAP Oued-Smar</p>
+            <p class="text-xs text-[#b8c9c1] mt-1">Généré le 02/05/2026</p>
+        </div>
+    </footer>
+</body>
+</html>
+

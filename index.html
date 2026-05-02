@@ -1,0 +1,294 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - ENAP Oued-Smar Industrie 4.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #FFF8E1; }
+        .gradient-bg { background: linear-gradient(135deg, #1F1F1F 0%, #1F1F1F 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(19,136,228,0.15); }
+        .nav-active { color: #FFC015 !important; border-bottom: 3px solid #FFC015; }
+        .theme-accent { background-color: #1388E4; color: #ffffff; }
+        .theme-accent-yellow { background-color: #FFC015; color: #000000; }
+        .theme-accent-light { background-color: #1388E4; }
+        .theme-cream { background-color: #FFF8E1; }
+        .theme-cream-dark { background-color: #FFF8E1; }
+        .roadmap-item { position: relative; }
+        .roadmap-item::before { content: ''; position: absolute; left: 19px; top: 48px; bottom: -24px; width: 2px; background: #1388E4; }
+        .roadmap-item:last-child::before { display: none; }
+    </style>
+</head>
+<body class="bg-[#FFF8E1] text-[#000000]">
+    <header class="gradient-bg text-white py-6 px-6 sticky top-0 z-50 shadow-xl">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <a href="index.html" class="flex items-center gap-3">
+                        <img src="enap-logo.png" alt="ENAP Logo" class="h-16 w-auto">
+                        <div class="ml-2">
+                            <h1 class="text-xl font-bold">ENAP Oued-Smar - Industrie 4.0</h1>
+                            <p class="text-xs text-[#FFF8E1]">Hackathon AEC 2026</p>
+                        </div>
+                    </a>
+                </div>
+                <nav class="hidden md:flex items-center gap-6">
+                    <a href="index.html" class="text-sm text-[#FFF8E1] hover:text-[#FFC015] transition nav-active">Accueil</a>
+                    <a href="problemes-solutions.html" class="text-sm text-[#FFF8E1] hover:text-[#FFC015] transition">Problèmes & Solutions</a>
+                    <a href="solutions-appliquees.html" class="text-sm text-[#FFF8E1] hover:text-[#FFC015] transition">Solutions Mises en Œuvre</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        <h2 class="text-3xl font-bold text-[#000000] mb-8 flex items-center gap-3">
+            <span class="w-10 h-10 bg-[#1388E4] text-white rounded-xl flex items-center justify-center text-xl">🏢</span>
+            Profil d'ENAP Oued-Smar
+        </h2>
+        
+        <div class="grid lg:grid-cols-2 gap-8 mb-8">
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-[#FFF8E1]">
+                <h3 class="text-xl font-bold mb-6 text-[#000000]">Informations Générales</h3>
+                <table class="w-full text-sm">
+                    <tbody class="divide-y divide-[#FFF8E1]">
+                        <tr>
+                            <td class="py-3 font-semibold text-[#1388E4]">Groupe</td>
+                            <td class="py-3 text-[#000000]">ACS Holding</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 font-semibold text-[#1388E4]">Localisation</td>
+                            <td class="py-3 text-[#000000]">Oued-Smar, Algérie</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 font-semibold text-[#1388E4]">Production Cible</td>
+                            <td class="py-3 text-[#000000]">25 tonnes/jour</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 font-semibold text-[#1388E4]">Temps de Cycle</td>
+                            <td class="py-3 text-[#000000]">24h (théorique)</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 font-semibold text-[#1388E4]">Certification</td>
+                            <td class="py-3 text-[#000000]">ISO 9001:2015</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-[#FFF8E1]">
+                <h3 class="text-xl font-bold mb-6 text-[#000000]">Produits & Secteurs</h3>
+                <div class="space-y-4">
+                    <div class="p-4 bg-gradient-to-r from-[#FFF8E1] to-[#FFF8E1] rounded-xl border border-[#1388E4]">
+                        <h4 class="font-bold text-[#000000] mb-1">Peintures Carrosserie</h4>
+                        <p class="text-sm text-[#1388E4]">Solvant et laque - Secteur automobile</p>
+                    </div>
+                    <div class="p-4 bg-gradient-to-r from-[#FFF8E1] to-[#FFF8E1] rounded-xl border border-[#FFC015]">
+                        <h4 class="font-bold text-[#000000] mb-1">Peintures Bâtiment</h4>
+                        <p class="text-sm text-[#1388E4]">À base d'eau - Secteur construction</p>
+                    </div>
+                    <div class="p-4 bg-gradient-to-r from-[#FFF8E1] to-[#FFF8E1] rounded-xl border border-[#1388E4]">
+                        <h4 class="font-bold text-[#000000] mb-1">Produits Pâteux</h4>
+                        <p class="text-sm text-[#1388E4]">Mastics, enduits - Divers secteurs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-[#FFF8E1] mb-8">
+            <h3 class="text-xl font-bold mb-6 text-[#000000]">Infrastructure Technique</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="text-center p-4 bg-[#FFF8E1] rounded-xl">
+                    <div class="text-3xl mb-2">🔧</div>
+                    <h4 class="font-bold text-[#000000]">Automates</h4>
+                    <p class="text-sm text-[#1388E4]">Siemens S7-300/400/1200/1500</p>
+                </div>
+                <div class="text-center p-4 bg-[#FFF8E1] rounded-xl">
+                    <div class="text-3xl mb-2">🖥️</div>
+                    <h4 class="font-bold text-[#000000]">SCADA</h4>
+                    <p class="text-sm text-[#1388E4]">Movicon (par îlot)</p>
+                </div>
+                <div class="text-center p-4 bg-[#FFF8E1] rounded-xl">
+                    <div class="text-3xl mb-2">🔌</div>
+                    <h4 class="font-bold text-[#000000]">Réseau</h4>
+                    <p class="text-sm text-[#1388E4]">Profibus (obsolète) → Profinet prévu</p>
+                </div>
+                <div class="text-center p-4 bg-[#FFF8E1] rounded-xl">
+                    <div class="text-3xl mb-2">💻</div>
+                    <h4 class="font-bold text-[#000000]">Systèmes</h4>
+                    <p class="text-sm text-[#1388E4]">ERP, GMAO (pas de MES)</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="text-3xl font-bold text-[#000000] mb-8 flex items-center gap-3 mt-12">
+            <span class="w-10 h-10 bg-[#FFC015] text-black rounded-xl flex items-center justify-center text-xl">🗺️</span>
+            Feuille de Route Industrie 4.0
+        </h2>
+
+        <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-[#FFF8E1]">
+            <div class="space-y-8">
+                
+                <div class="roadmap-item flex gap-6">
+                    <div class="flex-shrink-0 w-10 h-10 bg-[#FFC015] text-black rounded-full flex items-center justify-center font-bold text-lg">1</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-[#000000] mb-2">Phase 1 : Collecte & Visualisation des Données (Mois 1-3)</h3>
+                        <div class="grid md:grid-cols-2 gap-4 mt-4">
+                            <div class="p-4 bg-[#FFF8E1] rounded-xl border border-[#1388E4]">
+                                <h4 class="font-semibold text-[#1388E4] mb-2">Actions Principales</h4>
+                                <ul class="text-sm text-[#000000] space-y-1">
+                                    <li>• Installation de 4-5 IoT Gateways (Siemens IoT 2050)</li>
+                                    <li>• Connexion des PLC Siemens S7-300/400/1200/1500</li>
+                                    <li>• Déploiement de la base de données (InfluxDB + PostgreSQL)</li>
+                                    <li>• Dashboard Grafana/Power BI temps réel</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-[#FFF8E1] rounded-xl border border-[#FFC015]">
+                                <h4 class="font-semibold text-[#1388E4] mb-2">Résultats Attendus</h4>
+                                <ul class="text-sm text-[#000000] space-y-1">
+                                    <li>• Collecte de 100% des données de production</li>
+                                    <li>• Calcul de l'OEE pour la première fois</li>
+                                    <li>• Pilotage en temps réel</li>
+                                    <li>• Temps de décision réduit drastiquement</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <span class="px-3 py-1 bg-[#FFC015] text-black text-xs font-semibold rounded-full">Priorité: 🔴 CRITIQUE</span>
+                            <span class="px-3 py-1 bg-[#1388E4] text-white text-xs font-semibold rounded-full ml-2">Budget: €60k-80k</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roadmap-item flex gap-6">
+                    <div class="flex-shrink-0 w-10 h-10 bg-[#FFC015] text-black rounded-full flex items-center justify-center font-bold text-lg">2</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-[#000000] mb-2">Phase 2 : Interconnexion des Ateliers (Mois 3-6)</h3>
+                        <div class="grid md:grid-cols-2 gap-4 mt-4">
+                            <div class="p-4 bg-[#FFF8E1] rounded-xl border border-[#1388E4]">
+                                <h4 class="font-semibold text-[#1388E4] mb-2">Actions Principales</h4>
+                                <ul class="text-sm text-[#000000] space-y-1">
+                                    <li>• Migration Profibus → Profinet (passerelles Siemens PN/PB Link)</li>
+                                    <li>• Interconnexion des SCADA Movicon par îlot</li>
+                                    <li>• Monitoring du conditionnement (capteurs de pression)</li>
+                                    <li>• Supervision centrale unique</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-[#FFF8E1] rounded-xl border border-[#FFC015]">
+                                <h4 class="font-semibold text-[#1388E4] mb-2">Résultats Attendus</h4>
+                                <ul class="text-sm text-[#000000] space-y-1">
+                                    <li>• Vision globale du flux de production</li>
+                                    <li>• Détection des bottlenecks en temps réel</li>
+                                    <li>• Réduction de 15% des temps d'attente</li>
+                                    <li>• Économies d'énergie de 15-20%</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <span class="px-3 py-1 bg-[#FFC015] text-black text-xs font-semibold rounded-full">Priorité: 🔴 CRITIQUE</span>
+                            <span class="px-3 py-1 bg-[#1388E4] text-white text-xs font-semibold rounded-full ml-2">Budget: €60k-90k</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roadmap-item flex gap-6">
+                    <div class="flex-shrink-0 w-10 h-10 bg-[#FFC015] text-black rounded-full flex items-center justify-center font-bold text-lg">3</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-[#000000] mb-2">Phase 3 : Pesage Intelligent & Traçabilité (Mois 6-9)</h3>
+                        <div class="grid md:grid-cols-2 gap-4 mt-4">
+                            <div class="p-4 bg-[#FFF8E1] rounded-xl border border-[#1388E4]">
+                                <h4 class="font-semibold text-[#1388E4] mb-2">Actions Principales</h4>
+                                <ul class="text-sm text-[#000000] space-y-1">
+                                    <li>• Pesage intelligent avec guidage visuel (HMI Siemens KTP)</li>
+                                    <li>• Scanner codes-barres matières premières</li>
+                                    <li>• Traçabilité lot avec QR Codes</li>
+                                    <li>• Arrêt automatique à la dose cible</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-[#FFF8E1] rounded-xl border border-[#FFC015]">
+                                <h4 class="font-semibold text-[#1388E4] mb-2">Résultats Attendus</h4>
+                                <ul class="text-sm text-[#000000] space-y-1">
+                                    <li>• Réduction de 90% des erreurs de formulation</li>
+                                    <li>• Réduction de 5-10% des déchets</li>
+                                    <li>• Traçabilité instantanée (heures → 10s)</li>
+                                    <li>• Portée des rappels réduite de 80%</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <span class="px-3 py-1 bg-[#FFC015] text-black text-xs font-semibold rounded-full">Priorité: 🔴 CRITIQUE</span>
+                            <span class="px-3 py-1 bg-[#1388E4] text-white text-xs font-semibold rounded-full ml-2">Budget: €90k-130k</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roadmap-item flex gap-6">
+                    <div class="flex-shrink-0 w-10 h-10 bg-[#FFC015] text-black rounded-full flex items-center justify-center font-bold text-lg">4</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-[#000000] mb-2">Phase 4 : Maintenance Prédictive & Optimisation (Mois 9-15)</h3>
+                        <div class="grid md:grid-cols-2 gap-4 mt-4">
+                            <div class="p-4 bg-[#FFF8E1] rounded-xl border border-[#1388E4]">
+                                <h4 class="font-semibold text-[#1388E4] mb-2">Actions Principales</h4>
+                                <ul class="text-sm text-[#000000] space-y-1">
+                                    <li>• Capteurs IIoT sur équipements critiques</li>
+                                    <li>• Machine Learning pour prédiction des pannes</li>
+                                    <li>• Intégration avec la GMAO existante</li>
+                                    <li>• Impression 3D pour pièces non critiques</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-[#FFF8E1] rounded-xl border border-[#FFC015]">
+                                <h4 class="font-semibold text-[#1388E4] mb-2">Résultats Attendus</h4>
+                                <ul class="text-sm text-[#000000] space-y-1">
+                                    <li>• Réduction de 40-50% du downtime imprévu</li>
+                                    <li>• Optimisation des stocks de pièces (-30%)</li>
+                                    <li>• Réduction de 80% des délais pour pièces 3D</li>
+                                    <li>• Maintenance prédictive opérationnelle</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <span class="px-3 py-1 bg-[#1388E4] text-white text-xs font-semibold rounded-full">Priorité: 🟡 ÉLEVÉE</span>
+                            <span class="px-3 py-1 bg-[#FFC015] text-black text-xs font-semibold rounded-full ml-2">Budget: €40k-60k</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-8 p-6 bg-gradient-to-r from-[#1F1F1F] to-[#1F1F1F] rounded-2xl text-white">
+                <div class="grid md:grid-cols-4 gap-4 text-center">
+                    <div>
+                        <div class="text-4xl font-bold mb-1">15 mois</div>
+                        <p class="text-sm text-[#FFC015]">Durée totale</p>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold mb-1">€250k-360k</div>
+                        <p class="text-sm text-[#FFC015]">Investissement total</p>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold mb-1">&lt; 6 mois</div>
+                        <p class="text-sm text-[#FFC015]">ROI moyen</p>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold mb-1">+20-25%</div>
+                        <p class="text-sm text-[#FFC015]">Gain productivité</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-[#1F1F1F] text-[#FFF8E1] py-6 px-6 mt-12">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-sm">Rapport Hackathon AEC 2026 - ENAP Oued-Smar</p>
+            <p class="text-xs text-[#FFC015] mt-1">Généré le 02/05/2026</p>
+        </div>
+    </footer>
+</body>
+</html>
+

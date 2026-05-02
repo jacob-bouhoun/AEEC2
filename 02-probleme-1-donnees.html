@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problème 1: Données - ENAP Oued-Smar Industrie 4.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f3eee8; }
+        .gradient-bg { background: linear-gradient(135deg, #5d7c69 0%, #4a6657 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(93,124,105,0.15); }
+        .nav-active { color: #e6f0e9 !important; border-bottom: 3px solid #e6f0e9; }
+        .theme-accent { background-color: #5d7c69; color: #ffffff; }
+        .theme-accent-light { background-color: #8aa896; }
+        .theme-cream { background-color: #f3eee8; }
+        .theme-cream-dark { background-color: #e8e0d6; }
+    </style>
+</head>
+<body class="bg-[#f3eee8] text-[#3d4f45]">
+    <header class="gradient-bg text-white py-6 px-6 sticky top-0 z-50 shadow-xl">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <a href="index.html" class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center text-xl font-bold">🚀</div>
+                        <div>
+                            <h1 class="text-xl font-bold">ENAP Oued-Smar - Industrie 4.0</h1>
+                            <p class="text-xs text-emerald-300">Hackathon AEC 2026</p>
+                        </div>
+                    </a>
+                </div>
+                <nav class="hidden md:flex items-center gap-6">
+                    <a href="index.html" class="text-sm text-emerald-200 hover:text-white transition">Accueil</a>
+                    <a href="index-old.html" class="text-sm text-emerald-200 hover:text-white transition">Ancienne Accueil</a>
+                    <div class="relative group">
+                        <span class="text-sm text-emerald-200 cursor-pointer">Problèmes & Solutions ▾</span>
+                        <div class="absolute right-0 mt-2 w-56 bg-[#4a6657] rounded-xl shadow-2xl border border-[#3d4f45] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                            <a href="02-probleme-1-donnees.html" class="block px-4 py-2 text-sm text-[#e6f0e9] hover:bg-[#5d7c69] rounded-t-xl bg-[#5d7c69]">Problème 1: Données</a>
+                            <a href="03-probleme-2-interconnexion.html" class="block px-4 py-2 text-sm text-[#e6f0e9] hover:bg-[#5d7c69]">Problème 2: Interconnexion</a>
+                            <a href="04-probleme-3-pesage.html" class="block px-4 py-2 text-sm text-[#e6f0e9] hover:bg-[#5d7c69]">Problème 3: Pesage</a>
+                            <a href="05-probleme-4-tracabilite.html" class="block px-4 py-2 text-sm text-[#e6f0e9] hover:bg-[#5d7c69]">Problème 4: Traçabilité</a>
+                            <a href="06-probleme-5-maintenance.html" class="block px-4 py-2 text-sm text-[#e6f0e9] hover:bg-[#5d7c69] rounded-b-xl">Problème 5: Maintenance</a>
+                        </div>
+                    </div>
+
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        <div class="flex items-center gap-4 mb-8">
+            <a href="index.html" class="text-[#5d7c69] hover:text-[#3d4f45]">← Retour à l'accueil</a>
+        </div>
+
+        <h2 class="text-3xl font-bold text-[#3d4f45] mb-8 flex items-center gap-3">
+            <span class="w-10 h-10 bg-[#8aa896] text-white rounded-xl flex items-center justify-center text-xl">📊</span>
+            Problème 1: Aucune Donnée Numérique de Production
+        </h2>
+
+        <div class="grid lg:grid-cols-2 gap-8 mb-8">
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-[#e8e0d6]">
+                <h3 class="text-xl font-bold text-[#3d4f45] mb-6 flex items-center gap-2">
+                    <span class="text-2xl">⚠️</span>
+                    Problème Détailé
+                </h3>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-semibold text-[#5d7c69] mb-2">Constats</h4>
+                        <ul class="text-[#3d4f45] space-y-1 text-sm">
+                            <li>• Toutes les données de production sur papier uniquement</li>
+                            <li>• Fiches de suivi manuelles</li>
+                            <li>• Quantités et paramètres saisis à la main</li>
+                            <li>• KPI non structurés et non définis (suivi mensuel seulement)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-[#5d7c69] mb-2">Impacts</h4>
+                        <ul class="text-[#3d4f45] space-y-1 text-sm">
+                            <li>• Pas de pilotage de la production en temps réel</li>
+                            <li>• Impossible d'analyser les tendances</li>
+                            <li>• Risque élevé de perte de données</li>
+                            <li>• Impossible de calculer l'OEE (Overall Equipment Effectiveness)</li>
+                            <li>• Réactivité quasi nulle aux dérives de production</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <span class="px-4 py-2 bg-red-600 text-white text-sm font-bold rounded-full">Priorité: 🔴 CRITIQUE</span>
+                </div>
+            </div>
+
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-[#e8e0d6]">
+                <h3 class="text-xl font-bold text-[#3d4f45] mb-6 flex items-center gap-2">
+                    <span class="text-2xl">💡</span>
+                    Solution Détailée
+                </h3>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-semibold text-[#5d7c69] mb-2">Description</h4>
+                        <p class="text-[#3d4f45] text-sm">Plateforme de Données Unifiée + Dashboard Temps Réel. Collecter les données des PLC Siemens via IoT gateways. Stocker dans un lac de données (InfluxDB + PostgreSQL). Dashboard Grafana/Power BI avec OEE, throughput, bottlenecks.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-[#5d7c69] mb-2">Pilier Industrie 4.0 Associé</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-full">📊 Big Data et Analyse de Données</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded-full">🌐 Internet des Objets Industriel (IIoT)</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 text-xs font-semibold rounded-full">☁️ Cloud Computing</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-[#5d7c69] mb-2">Outils</h4>
+                        <ul class="text-[#3d4f45] space-y-1 text-sm">
+                            <li>• IoT Gateways: Siemens IoT 2050, Moxa</li>
+                            <li>• Base de données: InfluxDB + PostgreSQL</li>
+                            <li>• Dashboard: Grafana/Power BI</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-[#5d7c69] mb-2">Étapes</h4>
+                        <ul class="text-[#3d4f45] space-y-1 text-sm">
+                            <li>1. Installer 4-5 gateways (mois 1)</li>
+                            <li>2. Connecter PLC S7 (mois 1-2)</li>
+                            <li>3. Déployer dashboard (mois 2-3)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6 mb-8">
+            <div class="card-hover bg-gradient-to-br from-emerald-50 to-teal-50 p-8 rounded-2xl border border-emerald-200">
+                <h4 class="font-bold text-emerald-800 mb-2 flex items-center gap-2">
+                    <span class="text-2xl">📈</span>
+                    KPI d'Efficacité
+                </h4>
+                <div class="text-3xl font-bold text-emerald-600 mb-1">+15-20%</div>
+                <p class="text-sm text-emerald-700">Throughput augmenté</p>
+            </div>
+            <div class="card-hover bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-2xl border border-blue-200">
+                <h4 class="font-bold text-blue-800 mb-2 flex items-center gap-2">
+                    <span class="text-2xl">⏱️</span>
+                    Temps de Décision
+                </h4>
+                <div class="text-3xl font-bold text-blue-600 mb-1">Heures → Sec</div>
+                <p class="text-sm text-blue-700">Pilotage temps réel</p>
+            </div>
+            <div class="card-hover bg-gradient-to-br from-purple-50 to-pink-50 p-8 rounded-2xl border border-purple-200">
+                <h4 class="font-bold text-purple-800 mb-2 flex items-center gap-2">
+                    <span class="text-2xl">🎯</span>
+                    OEE Calculé
+                </h4>
+                <div class="text-3xl font-bold text-purple-600 mb-1">75-80%</div>
+                <p class="text-sm text-purple-700">Pour la 1ère fois</p>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-[#e8e0d6]">
+                <h4 class="font-bold text-[#3d4f45] mb-4 flex items-center gap-2">
+                    <span class="text-xl">💰</span>
+                    Coût de la Solution
+                </h4>
+                <div class="text-4xl font-bold text-[#3d4f45] mb-2">€60k-80k</div>
+                <p class="text-sm text-[#5d7c69]">Inclut gateways, plateforme, dashboard</p>
+            </div>
+            <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-[#e8e0d6]">
+                <h4 class="font-bold text-[#3d4f45] mb-4 flex items-center gap-2">
+                    <span class="text-xl">📊</span>
+                    Retour sur Investissement (ROI)
+                </h4>
+                <div class="text-4xl font-bold text-emerald-600 mb-2">&lt; 6 mois</div>
+                <p class="text-sm text-[#5d7c69]">Excellent retour rapide</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-[#4a6657] text-[#e6f0e9] py-6 px-6 mt-12">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-sm">Rapport Hackathon AEC 2026 - ENAP Oued-Smar</p>
+            <p class="text-xs text-[#b8c9c1] mt-1">Généré le 02/05/2026</p>
+        </div>
+    </footer>
+</body>
+</html>

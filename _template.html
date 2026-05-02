@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% TITLE %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .nav-active { color: #10b981 !important; border-bottom: 3px solid #10b981; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <header class="gradient-bg text-white py-6 px-6 sticky top-0 z-50 shadow-xl">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center text-xl font-bold">🚀</div>
+                    <div>
+                        <h1 class="text-xl font-bold">ENAP Oued-Smar - Industrie 4.0</h1>
+                        <p class="text-xs text-emerald-300">Hackathon AEC 2026</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex items-center gap-6">
+                    <a href="index.html" class="text-sm text-slate-300 hover:text-white transition">Accueil</a>
+                    <a href="index-old.html" class="text-sm text-slate-300 hover:text-white transition">Ancienne Accueil</a>
+                    <div class="relative group">
+                        <span class="text-sm text-slate-300 cursor-pointer">Problèmes & Solutions ▾</span>
+                        <div class="absolute right-0 mt-2 w-56 bg-slate-800 rounded-xl shadow-2xl border border-slate-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                            <a href="02-probleme-1-donnees.html" class="block px-4 py-2 text-sm text-slate-300 hover:bg-slate-700 rounded-t-xl">Problème 1: Données</a>
+                            <a href="03-probleme-2-interconnexion.html" class="block px-4 py-2 text-sm text-slate-300 hover:bg-slate-700">Problème 2: Interconnexion</a>
+                            <a href="04-probleme-3-pesage.html" class="block px-4 py-2 text-sm text-slate-300 hover:bg-slate-700">Problème 3: Pesage</a>
+                            <a href="05-probleme-4-tracabilite.html" class="block px-4 py-2 text-sm text-slate-300 hover:bg-slate-700">Problème 4: Traçabilité</a>
+                            <a href="06-probleme-5-maintenance.html" class="block px-4 py-2 text-sm text-slate-300 hover:bg-slate-700 rounded-b-xl">Problème 5: Maintenance</a>
+                        </div>
+                    </div>
+
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        {% CONTENT %}
+    </main>
+
+    <footer class="bg-slate-800 text-slate-300 py-6 px-6 mt-12">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-sm">Rapport Hackathon AEC 2026 - ENAP Oued-Smar</p>
+            <p class="text-xs text-slate-500 mt-1">Généré le 02/05/2026</p>
+        </div>
+    </footer>
+</body>
+</html>
